@@ -1,7 +1,7 @@
 /* Secular Solstice: shared styles for every version of the page.
    scene.js sets data-version on <html>: "glow", "glow2", "fire" or "static", plus
    data-art="orrery" for the two Orrery styles (which are Glow or Static with other art).
-   scene.js also sets data-title ("1" or "2") and data-page ("home" or "program"). */
+   scene.js also sets data-title ("1" or "2") and data-page ("home", "program" or "faq"). */
 
 @font-face {
   font-family: "Babylonica";
@@ -237,32 +237,96 @@ canvas.fire { position: absolute; display: block; background: #000; }
 .torch.left  { left: 19.3%; top: 46%; opacity: calc(var(--torch-amt) * (0.35 + 0.9 * var(--flick-l))); }
 .torch.right { left: 68.2%; top: 47%; opacity: calc(var(--torch-amt) * (0.35 + 0.9 * var(--flick-r))); }
 
-/* ---- Orrery styles: the painting in the bottom 40% ----
-   The painting needs more height than the people did, so the title block moves up a little. */
-.orrery-box {
+/* ---- Orrery styles: title and menu on the left, painting on the right ----
+   Laid out from the sketch (1222 x 587): --u is one sketch pixel, scaled so everything fits
+   the screen. Every image is used exactly as supplied; all positioning, sizing and lighting
+   happens here.
+   (No transforms or z-index on these boxes: those would cut the firelight off from the page.) */
+:root { --vh: 1vh; }
+@supports (height: 1dvh) { :root { --vh: 1dvh; } }
+.stage {
   display: none;
-  /* Centred without a transform: a transform would cut the painting's firelight off from
-     the page behind it, and its box would show as a dark rectangle. */
-  --w: min(100vw, 40vh * 1600 / 1010);
-  --w: min(100vw, 40dvh * 1600 / 1010);          /* 40% tall, never wider than the screen */
-  position: absolute; bottom: 0; left: calc(50% - var(--w) / 2);
-  width: var(--w); aspect-ratio: 1600 / 1010;
+  --u: min(100vw / 1222, 100 * var(--vh) / 588);
+  --x0: calc(50vw - 611 * var(--u));                              /* stage's left edge */
+  --y0: calc(24 * var(--vh) + (76 * var(--vh) - 447 * var(--u)) / 2);  /* its top, below the sky */
 }
-.orrery-box img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.orrery-base { opacity: var(--orrery-base); }
-.orrery-lit {
-  opacity: calc(1 - var(--orrery-base));
-  mix-blend-mode: plus-lighter;          /* base + fire share = 100% where fully lit */
-  background: #000;   /* stops raw firelight showing through the painting's faded edges */
-  -webkit-mask: url(orrery.webp) 0 0 / 100% 100% no-repeat;
-          mask: url(orrery.webp) 0 0 / 100% 100% no-repeat;
+:root[data-art="orrery"] .stage { display: block; }
+:root[data-art="orrery"] .people-box,
+:root[data-art="orrery"] .middle,
+:root[data-art="orrery"] .title-switch { display: none; }
+
+/* Painting: never bigger than its own 618px, and centred between the right end of the menu
+   (671 on the sketch) and the edge of the screen. */
+.orrery-box {
+  --w: min(411 * var(--u), 618px);
+  --menu-end: calc(var(--x0) + 671 * var(--u));
+  position: absolute;
+  left: calc((var(--menu-end) + 100vw - var(--w)) / 2);
+  top: calc(var(--y0) + 283 * var(--u) - var(--w) * 433 / 618 / 2);
+  width: var(--w); aspect-ratio: 618 / 433;
 }
+.otitle {
+  position: absolute;
+  left: calc(var(--x0) + 62 * var(--u)); top: var(--y0);
+  width: calc(780 * var(--u)); aspect-ratio: 1171 / 259;
+}
+.orrery-box > img, .otitle > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Lit copies: black behind the art, so see-through parts don't show raw firelight. The black
+   covers the whole screen (as the fire does): it adds no light, and having no edge near the art
+   means no hairline can show there. */
+.orrery-lit::before, .otitle-lit::before { content: ""; position: absolute; inset: -200vmax; background: #000; }
+.orrery-lit img, .otitle-lit img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* "screen" = the painting's black adds nothing, so its rectangle doesn't show over the glow. */
+.orrery-base { opacity: var(--orrery-base); mix-blend-mode: screen; }
+.orrery-lit { opacity: calc(1 - var(--orrery-base)); mix-blend-mode: plus-lighter; }
 /* Softened, so it reads as firelight on the painting rather than flames on top of it. */
 .orrery-lit canvas.fire { filter: grayscale(1) brightness(var(--fire-boost)) blur(10px); }
-:root[data-art="orrery"] .orrery-box { display: block; }
-:root[data-art="orrery"] .people-box { display: none; }
-:root[data-art="orrery"] .middle { top: 18%; bottom: 40%; }
-:root[data-page="program"] .orrery-box { display: none; }
+
+/* Title: the letters are always faintly visible; the smudges only where firelit. The stencil
+   is the separate lettering files, placed exactly where they sit in the combined image. */
+.otitle-base, .otitle .text-fire {
+  -webkit-mask: url(fire_2026.png) 33.188% 1.515% / 41.076% 49.035% no-repeat,
+                url(secularsolstice_text.png) 100% 89.744% / 98.634% 69.884% no-repeat;
+          mask: url(fire_2026.png) 33.188% 1.515% / 41.076% 49.035% no-repeat,
+                url(secularsolstice_text.png) 100% 89.744% / 98.634% 69.884% no-repeat;
+}
+.otitle-base { opacity: var(--text-opacity); }
+:root[data-version="static"] .otitle-base { -webkit-mask: none; mask: none; }  /* whole image */
+:root[data-version="static"] .orrery-lit,
+:root[data-version="static"] .otitle-lit { display: none; }
+
+/* Menu: the space around each button is the space already in its image. */
+.omenu {
+  --s: calc(0.62 * var(--u));
+  position: absolute;
+  left: calc(var(--x0) + 160 * var(--u)); top: calc(var(--y0) + 197 * var(--u));
+}
+.omenu .row { display: flex; align-items: center; height: calc(75 * var(--u)); }
+.omenu img { display: block; width: calc(var(--n) * var(--s)); height: auto; }
+.omenu a { display: block; border-radius: 4px; transition: filter .2s; }
+.omenu a:hover, .omenu a:focus-visible { filter: brightness(1.2) drop-shadow(0 0 6px rgba(255,190,90,.6)); }
+.omenu a:focus-visible { outline: 2px solid rgba(255,200,120,.8); }
+:root:not([data-version="static"]) .omenu { opacity: calc(0.8 + 0.2 * var(--flick)); }
+
+/* Program / FAQ: "coming soon" takes the painting's place */
+:root[data-page="program"] .orrery-box,
+:root[data-page="faq"] .orrery-box { display: none; }
+
+/* Tall screens (phones): title, then menu, centred; painting along the bottom */
+@media (max-aspect-ratio: 1/1) {
+  .otitle { left: 4vw; width: 92vw; top: calc(27 * var(--vh)); }
+  .omenu {
+    --s: min(0.8px, 0.11vw);          /* four + three per row, as in the sketch */
+    left: 3vw; width: 94vw; top: calc(27 * var(--vh) + 92vw * 259 / 1171 + 2 * var(--vh));
+  }
+  .omenu .row { justify-content: center; height: auto; flex-wrap: wrap; padding-bottom: 1vh; }
+  .orrery-box {
+    --w: min(100vw, 34 * var(--vh) * 618 / 433, 618px);
+    left: calc(50vw - var(--w) / 2); width: var(--w); top: auto; bottom: 0;
+  }
+}
 
 .coming-soon {
   position: absolute; left: 0; right: 0; bottom: 0; height: 25%;
@@ -272,15 +336,17 @@ canvas.fire { position: absolute; display: block; background: #000; }
   color: #f4e3a6;
   text-shadow: 0 0 18px rgba(255,170,70,.35);
 }
-:root[data-page="program"] .people-box,
-:root[data-page="program"] .opt-flames { display: none; }
-:root[data-page="program"] .coming-soon { display: flex; }
+:root[data-page="program"] .people-box, :root[data-page="faq"] .people-box,
+:root[data-page="program"] .opt-flames, :root[data-page="faq"] .opt-flames { display: none; }
+:root[data-page="program"] .coming-soon, :root[data-page="faq"] .coming-soon { display: flex; }
+@media (min-aspect-ratio: 1/1) {
+  :root[data-art="orrery"] .coming-soon { left: 62%; height: 50%; }
+}
 
 /* ---- What each version leaves out ---- */
 :root[data-version="fire"] .people-box { display: none; }
 :root[data-version="static"] .sky-lit,
 :root[data-version="static"] .stars-lit,
-:root[data-version="static"] .orrery-lit,
 :root[data-version="static"] .text-fire,
 :root[data-version="static"] .opt-glow,
 :root[data-version="static"] .opt-flames,

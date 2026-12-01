@@ -1,7 +1,7 @@
 // Secular Solstice: page script.
 // - Style switcher (Glow / Glow 2 / Fire / Static / Orrery / Orrery static) and title switcher (Title 1 / Title 2), both
 //   remembered in the address (?style=fire&title=2) so a link opens on the same choice.
-// - Home / Program (address ends in #program).
+// - Home / Program / FAQ (address ends in #program or #faq).
 // - Plays the fire video once (invisibly) and paints each frame into every fire canvas,
 //   placed so each canvas covers the whole screen; measures the fire's brightness for the
 //   torch flicker. Static style stops the video.
@@ -79,9 +79,9 @@
 
   // ---------- Home / Program ----------
   function setPage() {
-    const page = location.hash === '#program' ? 'program' : 'home';
+    const page = { '#program': 'program', '#faq': 'faq' }[location.hash] || 'home';
     root.dataset.page = page;
-    for (const a of document.querySelectorAll('.menu a[data-page]')) {
+    for (const a of document.querySelectorAll('nav a[data-page]')) {
       if (a.dataset.page === page) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }

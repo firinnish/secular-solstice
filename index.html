@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secular Solstice</title>
 <!-- ?v=... : bump these numbers whenever style.css / scene.js change, so browsers fetch the new copy -->
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -49,14 +49,39 @@
     <img class="flame right" src="flame-right.png" alt="">
   </div>
 
-  <!-- Orrery styles: Wright of Derby's painting instead of the people (dim, brightening
-       where the fire reaches). "lazy" = only downloaded if one of these styles is shown. -->
-  <div class="orrery-box">
-    <img class="orrery-base" src="orrery.webp" alt="" loading="lazy">
-    <div class="lit orrery-lit">
-      <img src="orrery.webp" alt="" loading="lazy">
-      <canvas class="fire"></canvas>
+  <!-- Orrery styles: painting on the right, title and menu on the left.
+       "lazy" = only downloaded if one of these styles is shown. -->
+  <div class="stage">
+    <div class="orrery-box">
+      <img class="orrery-base" src="painting_enlightenmnt.png" alt="" loading="lazy">
+      <div class="lit orrery-lit">
+        <img src="painting_enlightenmnt.png" alt="" loading="lazy">
+        <canvas class="fire"></canvas>
+      </div>
     </div>
+
+    <div class="otitle" role="heading" aria-level="1">
+      <img class="otitle-base" src="fire_2026_title_and_year.png" alt="Secular Solstice 2026" loading="lazy">
+      <div class="lit otitle-lit">
+        <img src="fire_2026_title_and_year.png" alt="" loading="lazy">
+        <canvas class="fire"></canvas>
+      </div>
+      <div class="text-fire" aria-hidden="true"><canvas class="fire"></canvas></div>
+    </div>
+
+    <nav class="omenu" aria-label="Main">
+      <div class="row">
+        <a href="#home" data-page="home"><img src="home_button_fire.png" alt="Home" style="--n:186" loading="lazy"></a>
+        <a href="https://www.eventbrite.com/e/bay-area-secular-solstice-2026-tickets-2004527583964" target="_blank" rel="noopener"><img src="tickets_button_fire.png" alt="Tickets" style="--n:233" loading="lazy"></a>
+        <a href="https://open.spotify.com/playlist/4cjj2xFFtVw1xn0FonQDgu?si=fca6d054ec1f41da" target="_blank" rel="noopener"><img src="playlists_button_fire.png" alt="Playlist" style="--n:257" loading="lazy"></a>
+        <a href="#faq" data-page="faq"><img src="faq_button_fire.png" alt="FAQ" style="--n:160" loading="lazy"></a>
+      </div>
+      <div class="row">
+        <a href="#program" data-page="program"><img src="programs_button_fire.png" alt="Programs" style="--n:286" loading="lazy"></a>
+        <a href="https://partiful.com/events/QCfT35d3zo9BMti8f3sm/" target="_blank" rel="noopener"><img src="partiful_button_fire.png" alt="Partiful" style="--n:240" loading="lazy"></a>
+        <a href="https://www.lesswrong.com/events/umzGbxosnsxKPLQpX/bay-area-winter-solstice" target="_blank" rel="noopener"><img src="lesswrong_button_fire.png" alt="LessWrong" style="--n:327" loading="lazy"></a>
+      </div>
+    </nav>
   </div>
 
   <!-- Program page: replaces the people -->
@@ -127,6 +152,6 @@
   </div>
 </div>
 
-<script src="scene.js?v=7"></script>
+<script src="scene.js?v=8"></script>
 </body>
 </html>
