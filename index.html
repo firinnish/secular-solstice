@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secular Solstice</title>
 <!-- ?v=... : bump these numbers whenever style.css / scene.js change, so browsers fetch the new copy -->
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -47,6 +47,16 @@
     <img class="people-base" src="people-base.png" alt="">
     <img class="flame left" src="flame-left.png" alt="">
     <img class="flame right" src="flame-right.png" alt="">
+  </div>
+
+  <!-- Orrery styles: Wright of Derby's painting instead of the people (dim, brightening
+       where the fire reaches). "lazy" = only downloaded if one of these styles is shown. -->
+  <div class="orrery-box">
+    <img class="orrery-base" src="orrery.webp" alt="" loading="lazy">
+    <div class="lit orrery-lit">
+      <img src="orrery.webp" alt="" loading="lazy">
+      <canvas class="fire"></canvas>
+    </div>
   </div>
 
   <!-- Program page: replaces the people -->
@@ -108,6 +118,8 @@
     <button type="button" data-style="glow2">Glow 2</button>
     <button type="button" data-style="fire">Fire</button>
     <button type="button" data-style="static">Static</button>
+    <button type="button" data-style="orrery">Orrery</button>
+    <button type="button" data-style="orrery-static">Orrery static</button>
   </div>
   <div class="title-switch" role="group" aria-label="Title style">
     <button type="button" data-title="1">Title 1</button>
@@ -115,6 +127,6 @@
   </div>
 </div>
 
-<script src="scene.js?v=6"></script>
+<script src="scene.js?v=7"></script>
 </body>
 </html>

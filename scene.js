@@ -1,5 +1,5 @@
 // Secular Solstice: page script.
-// - Style switcher (Glow / Fire / Static) and title switcher (Title 1 / Title 2), both
+// - Style switcher (Glow / Glow 2 / Fire / Static / Orrery / Orrery static) and title switcher (Title 1 / Title 2), both
 //   remembered in the address (?style=fire&title=2) so a link opens on the same choice.
 // - Home / Program (address ends in #program).
 // - Plays the fire video once (invisibly) and paints each frame into every fire canvas,
@@ -10,7 +10,9 @@
 (function () {
   const root = document.documentElement;
   const scene = document.querySelector('.scene');
-  const STYLES = ['glow', 'fire', 'glow2', 'static'];
+  const STYLES = ['glow', 'fire', 'glow2', 'static', 'orrery', 'orrery-static'];
+  // The Orrery styles are Glow / Static with the painting in place of the people.
+  const ORRERY = { 'orrery': 'glow', 'orrery-static': 'static' };
   let fireSpeed = 0.5;   // 0.5 = half speed
   // Glow 2 only: where the fire starts (share of screen height from the top), how far it
   // takes to fade in, and how much it's squashed vertically (1 = not squashed).
@@ -53,10 +55,12 @@
   // ---------- Glow / Fire / Glow 2 / Static ----------
   // auto = switched by the page itself (fire couldn't load), so don't change the address.
   function setStyle(s, auto) {
-    root.dataset.version = s;
+    const version = ORRERY[s] || s;
+    root.dataset.version = version;
+    if (ORRERY[s]) root.dataset.art = 'orrery'; else delete root.dataset.art;
     press('.style-switch', 'style', s);
     if (!auto) setParam('style', s, s === 'glow');
-    if (s === 'static') { if (video) video.pause(); }
+    if (version === 'static') { if (video) video.pause(); }
     else {
       startFire(); kick();
       if (!gotFrame && !auto) { clearTimeout(fallbackTimer); fallbackTimer = setTimeout(fireFailed, 8000); }
@@ -70,7 +74,7 @@
   function fireFailed() {
     if (gotFrame || root.dataset.version === 'static') return;
     root.dataset.fireFailed = 'true';
-    setStyle('static', true);
+    setStyle(root.dataset.art === 'orrery' ? 'orrery-static' : 'static', true);
   }
 
   // ---------- Home / Program ----------
@@ -129,6 +133,7 @@
     const mg = master.getContext('2d');
     layout = function () {
       const s = scene.getBoundingClientRect();
+      if (!s.width || !s.height) return;            // window has no size yet (e.g. background tab)
       master.width = 480;
       master.height = Math.max(1, Math.min(1400, Math.round(480 * s.height / s.width)));
       for (const [c] of canvases) {
@@ -220,6 +225,7 @@
       ['Fire reach', '--fire-boost', 0.5, 4, 0.1],
       ['Sky without fire', '--sky-base', 0, 1, 0.05],
       ['Stars without fire', '--stars-base', 0, 1, 0.05],
+      ['Orrery without fire', '--orrery-base', 0, 1, 0.05],
       ['Star threshold', 'star', 0.2, 1.2, 0.05],
       ['Fire speed', 'speed', 0.25, 1, 0.05],
       ['Glow 2: fire top', 'fireTop', 0, 0.7, 0.01],

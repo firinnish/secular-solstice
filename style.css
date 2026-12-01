@@ -1,5 +1,6 @@
 /* Secular Solstice: shared styles for every version of the page.
-   Each page sets data-version on <html>: "glow", "fire" or "static".
+   scene.js sets data-version on <html>: "glow", "glow2", "fire" or "static", plus
+   data-art="orrery" for the two Orrery styles (which are Glow or Static with other art).
    scene.js also sets data-title ("1" or "2") and data-page ("home" or "program"). */
 
 @font-face {
@@ -20,6 +21,8 @@
   --flame-amt: 0;          /* the actual flames, visible rising from the bottom edge */
   --torch-amt: 0.25;       /* glow around the people's torches */
 
+  --orrery-base: 0.35;     /* Orrery painting's brightness with no fire on it */
+
   /* Set many times a second by scene.js from the fire video's brightness (0..1). */
   --flick-l: 0.5;
   --flick-r: 0.5;
@@ -37,7 +40,7 @@
 
 /* Static style: fully still, everything at full strength */
 :root[data-version="static"] {
-  --sky-base: 1; --stars-base: 1; --text-opacity: 1;
+  --sky-base: 1; --stars-base: 1; --text-opacity: 1; --orrery-base: 1;
   --glow-amt: 0; --torch-amt: 0; --flame-amt: 0;
 }
 
@@ -234,6 +237,33 @@ canvas.fire { position: absolute; display: block; background: #000; }
 .torch.left  { left: 19.3%; top: 46%; opacity: calc(var(--torch-amt) * (0.35 + 0.9 * var(--flick-l))); }
 .torch.right { left: 68.2%; top: 47%; opacity: calc(var(--torch-amt) * (0.35 + 0.9 * var(--flick-r))); }
 
+/* ---- Orrery styles: the painting in the bottom 40% ----
+   The painting needs more height than the people did, so the title block moves up a little. */
+.orrery-box {
+  display: none;
+  /* Centred without a transform: a transform would cut the painting's firelight off from
+     the page behind it, and its box would show as a dark rectangle. */
+  --w: min(100vw, 40vh * 1600 / 1010);
+  --w: min(100vw, 40dvh * 1600 / 1010);          /* 40% tall, never wider than the screen */
+  position: absolute; bottom: 0; left: calc(50% - var(--w) / 2);
+  width: var(--w); aspect-ratio: 1600 / 1010;
+}
+.orrery-box img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.orrery-base { opacity: var(--orrery-base); }
+.orrery-lit {
+  opacity: calc(1 - var(--orrery-base));
+  mix-blend-mode: plus-lighter;          /* base + fire share = 100% where fully lit */
+  background: #000;   /* stops raw firelight showing through the painting's faded edges */
+  -webkit-mask: url(orrery.webp) 0 0 / 100% 100% no-repeat;
+          mask: url(orrery.webp) 0 0 / 100% 100% no-repeat;
+}
+/* Softened, so it reads as firelight on the painting rather than flames on top of it. */
+.orrery-lit canvas.fire { filter: grayscale(1) brightness(var(--fire-boost)) blur(10px); }
+:root[data-art="orrery"] .orrery-box { display: block; }
+:root[data-art="orrery"] .people-box { display: none; }
+:root[data-art="orrery"] .middle { top: 18%; bottom: 40%; }
+:root[data-page="program"] .orrery-box { display: none; }
+
 .coming-soon {
   position: absolute; left: 0; right: 0; bottom: 0; height: 25%;
   display: none; align-items: center; justify-content: center;
@@ -250,6 +280,7 @@ canvas.fire { position: absolute; display: block; background: #000; }
 :root[data-version="fire"] .people-box { display: none; }
 :root[data-version="static"] .sky-lit,
 :root[data-version="static"] .stars-lit,
+:root[data-version="static"] .orrery-lit,
 :root[data-version="static"] .text-fire,
 :root[data-version="static"] .opt-glow,
 :root[data-version="static"] .opt-flames,
@@ -264,7 +295,7 @@ canvas.fire { position: absolute; display: block; background: #000; }
   font: 13px system-ui, sans-serif;
 }
 .switches [role="group"] {
-  display: flex; gap: 4px; padding: 5px;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; padding: 5px;
   background: rgba(25,25,25,.8); border-radius: 8px;
 }
 .switches button {
@@ -272,6 +303,12 @@ canvas.fire { position: absolute; display: block; background: #000; }
   border: 1px solid #666; border-radius: 5px; padding: 4px 10px;
 }
 .switches button[aria-pressed="true"] { background: #b35a12; border-color: #e08a3a; }
+
+@media (max-width: 600px) {
+  .switches { font-size: 11px; right: 6px; bottom: 6px; gap: 3px; }
+  .switches [role="group"] { gap: 2px; padding: 3px; }
+  .switches button { padding: 2px 5px; }
+}
 
 /* ---- Tuning panel (only with ?tune in the address) ---- */
 .tuning {
