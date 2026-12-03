@@ -255,15 +255,17 @@ canvas.fire { position: absolute; display: block; background: #000; }
 :root[data-art="orrery"] .middle,
 :root[data-art="orrery"] .title-switch { display: none; }
 
-/* Painting: never bigger than its own 618px, and centred between the right end of the menu
-   (671 on the sketch) and the edge of the screen. */
+/* Painting: the image file is 844 x 659 (painting plus its soft border); the painting itself
+   keeps the sketch's size (411 sketch px = 561 for the whole image). Never bigger than the
+   file's own 844px, and centred between the right end of the menu (671 on the sketch) and the
+   edge of the screen. */
 .orrery-box {
-  --w: min(411 * var(--u), 618px);
+  --w: min(561 * var(--u), 844px);
   --menu-end: calc(var(--x0) + 671 * var(--u));
   position: absolute;
   left: calc((var(--menu-end) + 100vw - var(--w)) / 2);
-  top: calc(var(--y0) + 283 * var(--u) - var(--w) * 433 / 618 / 2);
-  width: var(--w); aspect-ratio: 618 / 433;
+  top: calc(var(--y0) + 283 * var(--u) - var(--w) * 659 / 844 / 2);
+  width: var(--w); aspect-ratio: 844 / 659;
 }
 .otitle {
   position: absolute;
@@ -323,7 +325,7 @@ canvas.fire { position: absolute; display: block; background: #000; }
   }
   .omenu .row { justify-content: center; height: auto; flex-wrap: wrap; padding-bottom: 1vh; }
   .orrery-box {
-    --w: min(100vw, 34 * var(--vh) * 618 / 433, 618px);
+    --w: min(100vw, 40 * var(--vh) * 844 / 659, 844px);
     left: calc(50vw - var(--w) / 2); width: var(--w); top: auto; bottom: 0;
   }
 }
