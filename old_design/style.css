@@ -1,0 +1,389 @@
+/* Secular Solstice: shared styles for every version of the page.
+   scene.js sets data-version on <html>: "glow", "glow2", "fire" or "static", plus
+   data-art="orrery" for the two Orrery styles (which are Glow or Static with other art).
+   scene.js also sets data-title ("1" or "2") and data-page ("home", "program" or "faq"). */
+
+@font-face {
+  font-family: "Babylonica";
+  src: url(fonts/Babylonica-Regular.ttf) format("truetype");
+  font-display: swap;
+}
+
+:root {
+  /* ---- Knobs (add ?tune to the address to get sliders for these) ---- */
+  --text-opacity: 0.3;     /* plain lettering, always visible */
+  --fire-boost: 1.6;       /* how far/bright the firelight reaches (1 = video as-is) */
+  --sky-base: 0.1;         /* sky painting's brightness with no fire on it (1 = unaffected by fire) */
+  --stars-base: 0;         /* stars' brightness with no fire on them */
+  --text-width: 44.6vw;    /* title width (44.6% of title 1's canvas = 44% for the letters alone) */
+
+  --glow-amt: 0.1;         /* warm firelight washing over the black background */
+  --flame-amt: 0;          /* the actual flames, visible rising from the bottom edge */
+  --torch-amt: 0.25;       /* glow around the people's torches */
+
+  --orrery-base: 0.35;     /* Orrery painting's brightness with no fire on it */
+
+  /* Set many times a second by scene.js from the fire video's brightness (0..1). */
+  --flick-l: 0.5;
+  --flick-r: 0.5;
+  --flick: 0.5;            /* average of the two */
+}
+
+/* Fire style: flames instead of people */
+:root[data-version="fire"] { --flame-amt: 0.35; --torch-amt: 0; }
+
+/* Glow 2: like Glow, but the sky and stars are still, at full strength; the fire only
+   lights the lower part of the screen (scene.js squashes it and fades it out below the sky). */
+:root[data-version="glow2"] { --sky-base: 1; --stars-base: 1; }
+:root[data-version="glow2"] .sky-lit,
+:root[data-version="glow2"] .stars-lit { display: none; }
+
+/* Static style: fully still, everything at full strength */
+:root[data-version="static"] {
+  --sky-base: 1; --stars-base: 1; --text-opacity: 1; --orrery-base: 1;
+  --glow-amt: 0; --torch-amt: 0; --flame-amt: 0;
+}
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+
+/* The whole screen, exactly: never taller or wider than the window, so nothing scrolls.
+   Top 25% = sky, bottom 25% = people, the middle 50% holds the title and menu. */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;           /* phones: the visible height, excluding the address bar */
+  overflow: hidden;
+}
+
+.layer { position: absolute; inset: 0; }
+
+/* Fire canvases: scene.js sizes and places each one so it covers the whole screen,
+   wherever its parent box is, so every layer sees the same flames in the same place. */
+/* Black background: if the video is blocked or hasn't started, "no fire" = darkness.
+   (An empty canvas would otherwise count as fully lit and show every lit layer at full.) */
+canvas.fire { position: absolute; display: block; background: #000; }
+
+/* A "lit" group = art multiplied by the firelight (dark where there's no fire),
+   cut back to the art's shape, then added on top as light. */
+.lit { position: absolute; inset: 0; isolation: isolate; mix-blend-mode: screen; }
+.lit canvas.fire {
+  filter: grayscale(1) brightness(var(--fire-boost));
+  mix-blend-mode: multiply;
+}
+
+/* ---- Sky band: top 25% of the screen ----
+   On wide screens the painting is cropped from the TOP, so its bottom edge always shows. */
+.sky-band {
+  position: absolute; left: 0; top: 0; width: 100%; height: 25%;
+  overflow: hidden;
+}
+.sky-band img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: bottom center;
+}
+.sky-base { opacity: var(--sky-base); }
+.sky-lit {
+  opacity: calc(1 - var(--sky-base));
+  mix-blend-mode: plus-lighter;          /* sky-base + fire share = 100% where fully lit */
+  background: #000;   /* the sky art is opaque; black behind it stops a 1px line of raw fire at its edge */
+}
+.stars-base { opacity: var(--stars-base); }
+.stars-lit {
+  -webkit-mask: url(stars-band.png) bottom center / cover no-repeat;
+          mask: url(stars-band.png) bottom center / cover no-repeat;
+}
+/* Stars only appear where the fire is bright enough (see #star-threshold), then fully bright. */
+.stars-lit canvas.fire {
+  filter: grayscale(1) brightness(var(--fire-boost)) url(#star-threshold);
+}
+
+/* ---- Background glow ---- */
+.opt-glow { mix-blend-mode: screen; opacity: var(--glow-amt); }
+.opt-glow canvas.fire { filter: blur(40px) saturate(1.3) brightness(1.3); }
+
+/* ---- Visible flames rising from the bottom ---- */
+.opt-flames {
+  mix-blend-mode: screen;
+  opacity: var(--flame-amt);
+  -webkit-mask: linear-gradient(to top, #000 0%, #000 12%, transparent 55%);
+          mask: linear-gradient(to top, #000 0%, #000 12%, transparent 55%);
+}
+
+/* ---- Middle 50%: 2026, title, menu, stacked and centred ---- */
+.middle {
+  position: absolute; left: 0; right: 0; top: 25%; bottom: 25%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.6vh;
+}
+
+/* Title size: the width you picked, but never so tall it crowds the middle area.
+   --title-ar = width / height of each title image.
+   --tail-x / --menu-top: where the long tail of the "t" in Solstice is (as a share of the
+   title's width) and how far down the title (as a share of its height) the menu starts,
+   so the tail runs down between Auditions and Playlist. */
+:root, :root[data-title="1"] {
+  --title-ar: 5.7685;  --title-w: min(92vw, max(300px, var(--text-width)), 24vh * 5.7685);
+  --tail-x: 0.827;     --menu-top: 0.9;
+}
+:root[data-title="2"] {
+  --title-ar: 2.4955;  --title-w: min(92vw, max(300px, var(--text-width)), 32vh * 2.4955);
+  --tail-x: 0.826;     --menu-top: 0.7;
+}
+
+/* The title and the menu share this box; the menu overlaps the bottom of the title. */
+.title-area {
+  --btn-h: clamp(26px, min(6vh, 3.8vw), 64px);
+  --title-h: calc(var(--title-w) / var(--title-ar));
+  position: relative; flex: none;
+  width: var(--title-w); height: var(--title-h);
+  /* leave room below for the part of the menu that hangs under the title */
+  margin-bottom: max(0px, calc(var(--title-h) * (var(--menu-top) - 1) + var(--btn-h)));
+}
+.title-box { position: absolute; inset: 0; }
+:root:not([data-title="2"]) .title-box.t2,
+:root[data-title="2"] .title-box.t1 { display: none; }
+
+.year {
+  position: relative; flex: none;
+  aspect-ratio: 635 / 227;
+  width: min(30vw, max(90px, calc(var(--text-width) * 0.22)), 9vh * 635 / 227);
+}
+.year img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.year .text-fire {
+  -webkit-mask: url(2026.png) 0 0 / 100% 100% no-repeat;
+          mask: url(2026.png) 0 0 / 100% 100% no-repeat;
+}
+
+.title-box img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.text-base { opacity: var(--text-opacity); }
+.t1 .splash-lit {
+  -webkit-mask: url(smudge.png) 0 0 / 100% 100% no-repeat;
+          mask: url(smudge.png) 0 0 / 100% 100% no-repeat;
+}
+.t2 .splash-lit {
+  -webkit-mask: url(title-b-splash.png) 0 0 / 100% 100% no-repeat;
+          mask: url(title-b-splash.png) 0 0 / 100% 100% no-repeat;
+}
+.text-fire {                                 /* fire glowing through the letters, full colour */
+  position: absolute; inset: 0;
+  mix-blend-mode: screen;
+}
+.t1 .text-fire {
+  -webkit-mask: url(text.png) 0 0 / 100% 100% no-repeat;
+          mask: url(text.png) 0 0 / 100% 100% no-repeat;
+}
+.t2 .text-fire {
+  -webkit-mask: url(title-b-text.png) 0 0 / 100% 100% no-repeat;
+          mask: url(title-b-text.png) 0 0 / 100% 100% no-repeat;
+}
+.text-fire canvas.fire { filter: brightness(var(--fire-boost)); }
+
+/* ---- Menu ----
+   Normally: a zero-width anchor at the "t" tail, with the first five buttons ending just left
+   of it and the last two starting just right of it. If that doesn't fit the screen
+   (scene.js adds .wrap), it becomes an ordinary centred, wrapping row under the title. */
+.menu {
+  --gap: 1.2vw;          /* between buttons */
+  --tail-gap: 2.4vw;     /* the gap the tail runs down through */
+  position: absolute; z-index: 2;
+  left: calc(var(--tail-x) * 100%); top: calc(var(--menu-top) * 100%);
+  width: 0; height: var(--btn-h);
+}
+:root:not([data-version="static"]) .menu { opacity: calc(0.8 + 0.2 * var(--flick)); }
+.menu .group { position: absolute; top: 0; display: flex; gap: var(--gap); }
+.menu .left  { right: calc(var(--tail-gap) / 2); }
+.menu .right { left: calc(var(--tail-gap) / 2); }
+.title-area:has(.menu.wrap) { margin-bottom: calc(2 * var(--btn-h) + 2.5vh); }
+.menu.wrap {
+  top: calc(100% + 1vh);
+  left: 50%; width: 94vw; height: auto; transform: translateX(-50%);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8vh var(--gap);
+}
+.menu.wrap .group { position: static; display: contents; }
+.menu a { display: block; line-height: 0; border-radius: 4px; transition: filter .2s, transform .2s; }
+.menu img { display: block; height: var(--btn-h); width: auto; }
+.menu a:hover, .menu a:focus-visible { filter: brightness(1.3) drop-shadow(0 0 6px rgba(255,190,90,.6)); transform: translateY(-2px); }
+.menu a:focus-visible { outline: 2px solid rgba(255,200,120,.8); outline-offset: 3px; }
+.menu a[aria-current="page"] { filter: drop-shadow(0 0 5px rgba(255,190,90,.55)); }
+
+/* ---- Bottom 25%: people (home) or "coming soon" (program) ---- */
+.people-box {
+  position: absolute; left: 50%; bottom: 0;
+  height: min(25%, calc(100vw * 538 / 2560));   /* never wider than the screen */
+  aspect-ratio: 2560 / 538;
+  transform: translateX(-50%);
+}
+.people-box > img { position: absolute; display: block; }
+.people-base { inset: 0; width: 100%; height: 100%; }
+
+/* Torch flames: cut out of the people art. They don't move; they only brighten and dim
+   with the fire. */
+.flame.left  { left: 13.672%; top: 27.881%; width: 11.328%; height: 36.245%; }
+.flame.right { left: 64.844%; top: 27.881%; width: 6.641%;  height: 38.104%; }
+:root:not([data-version="static"]) .flame.left  { filter: brightness(calc(0.85 + 0.45 * var(--flick-l))); }
+:root:not([data-version="static"]) .flame.right { filter: brightness(calc(0.85 + 0.45 * var(--flick-r))); }
+
+/* Glow around each torch, flickering with the fire */
+.torch {
+  position: absolute;
+  width: 40%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,190,90,.9), rgba(255,120,30,.45) 35%, rgba(200,60,10,.15) 65%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.torch.left  { left: 19.3%; top: 46%; opacity: calc(var(--torch-amt) * (0.35 + 0.9 * var(--flick-l))); }
+.torch.right { left: 68.2%; top: 47%; opacity: calc(var(--torch-amt) * (0.35 + 0.9 * var(--flick-r))); }
+
+/* ---- Orrery styles: title and menu on the left, painting on the right ----
+   Laid out from the sketch (1222 x 587): --u is one sketch pixel, scaled so everything fits
+   the screen. Every image is used exactly as supplied; all positioning, sizing and lighting
+   happens here.
+   (No transforms or z-index on these boxes: those would cut the firelight off from the page.) */
+:root { --vh: 1vh; }
+@supports (height: 1dvh) { :root { --vh: 1dvh; } }
+.stage {
+  display: none;
+  --u: min(100vw / 1222, 100 * var(--vh) / 588);
+  --x0: calc(50vw - 611 * var(--u));                              /* stage's left edge */
+  --y0: calc(24 * var(--vh) + (76 * var(--vh) - 447 * var(--u)) / 2);  /* its top, below the sky */
+}
+:root[data-art="orrery"] .stage { display: block; }
+:root[data-art="orrery"] .people-box,
+:root[data-art="orrery"] .middle,
+:root[data-art="orrery"] .title-switch { display: none; }
+
+/* Painting: the image file is 844 x 659 (painting plus its soft border); the painting itself
+   keeps the sketch's size (411 sketch px = 561 for the whole image). Never bigger than the
+   file's own 844px, and centred between the right end of the menu (671 on the sketch) and the
+   edge of the screen. */
+.orrery-box {
+  --w: min(561 * var(--u), 844px);
+  --menu-end: calc(var(--x0) + 671 * var(--u));
+  position: absolute;
+  left: calc((var(--menu-end) + 100vw - var(--w)) / 2);
+  top: calc(var(--y0) + 283 * var(--u) - var(--w) * 659 / 844 / 2);
+  width: var(--w); aspect-ratio: 844 / 659;
+}
+.otitle {
+  position: absolute;
+  left: calc(var(--x0) + 62 * var(--u)); top: var(--y0);
+  width: calc(780 * var(--u)); aspect-ratio: 1171 / 259;
+}
+.orrery-box > img, .otitle > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Lit copies: black behind the art, so see-through parts don't show raw firelight. The black
+   covers the whole screen (as the fire does): it adds no light, and having no edge near the art
+   means no hairline can show there. */
+.orrery-lit::before, .otitle-lit::before { content: ""; position: absolute; inset: -200vmax; background: #000; }
+.orrery-lit img, .otitle-lit img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* "screen" = the painting's black adds nothing, so its rectangle doesn't show over the glow. */
+.orrery-base { opacity: var(--orrery-base); mix-blend-mode: screen; }
+.orrery-lit { opacity: calc(1 - var(--orrery-base)); mix-blend-mode: plus-lighter; }
+/* Softened, so it reads as firelight on the painting rather than flames on top of it. */
+.orrery-lit canvas.fire { filter: grayscale(1) brightness(var(--fire-boost)) blur(10px); }
+
+/* Title: the letters are always faintly visible; the smudges only where firelit. The stencil
+   is the separate lettering files, placed exactly where they sit in the combined image. */
+.otitle-base, .otitle .text-fire {
+  -webkit-mask: url(fire_2026.png) 33.188% 1.515% / 41.076% 49.035% no-repeat,
+                url(secularsolstice_text.png) 100% 89.744% / 98.634% 69.884% no-repeat;
+          mask: url(fire_2026.png) 33.188% 1.515% / 41.076% 49.035% no-repeat,
+                url(secularsolstice_text.png) 100% 89.744% / 98.634% 69.884% no-repeat;
+}
+.otitle-base { opacity: var(--text-opacity); }
+:root[data-version="static"] .otitle-base { -webkit-mask: none; mask: none; }  /* whole image */
+:root[data-version="static"] .orrery-lit,
+:root[data-version="static"] .otitle-lit { display: none; }
+
+/* Menu: the space around each button is the space already in its image. */
+.omenu {
+  --s: calc(0.62 * var(--u));
+  position: absolute;
+  left: calc(var(--x0) + 160 * var(--u)); top: calc(var(--y0) + 197 * var(--u));
+}
+.omenu .row { display: flex; align-items: center; height: calc(75 * var(--u)); }
+.omenu img { display: block; width: calc(var(--n) * var(--s)); height: auto; }
+.omenu a { display: block; border-radius: 4px; transition: filter .2s; }
+.omenu a:hover, .omenu a:focus-visible { filter: brightness(1.2) drop-shadow(0 0 6px rgba(255,190,90,.6)); }
+.omenu a:focus-visible { outline: 2px solid rgba(255,200,120,.8); }
+:root:not([data-version="static"]) .omenu { opacity: calc(0.8 + 0.2 * var(--flick)); }
+
+/* Program / FAQ: "coming soon" takes the painting's place */
+:root[data-page="program"] .orrery-box,
+:root[data-page="faq"] .orrery-box { display: none; }
+
+/* Tall screens (phones): title, then menu, centred; painting along the bottom */
+@media (max-aspect-ratio: 1/1) {
+  .otitle { left: 4vw; width: 92vw; top: calc(27 * var(--vh)); }
+  .omenu {
+    --s: min(0.8px, 0.11vw);          /* four + three per row, as in the sketch */
+    left: 3vw; width: 94vw; top: calc(27 * var(--vh) + 92vw * 259 / 1171 + 2 * var(--vh));
+  }
+  .omenu .row { justify-content: center; height: auto; flex-wrap: wrap; padding-bottom: 1vh; }
+  .orrery-box {
+    --w: min(100vw, 40 * var(--vh) * 844 / 659, 844px);
+    left: calc(50vw - var(--w) / 2); width: var(--w); top: auto; bottom: 0;
+  }
+}
+
+.coming-soon {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 25%;
+  display: none; align-items: center; justify-content: center;
+  margin: 0;
+  font: normal clamp(36px, 9vh, 110px) / 1 "Babylonica", cursive;
+  color: #f4e3a6;
+  text-shadow: 0 0 18px rgba(255,170,70,.35);
+}
+:root[data-page="program"] .people-box, :root[data-page="faq"] .people-box,
+:root[data-page="program"] .opt-flames, :root[data-page="faq"] .opt-flames { display: none; }
+:root[data-page="program"] .coming-soon, :root[data-page="faq"] .coming-soon { display: flex; }
+@media (min-aspect-ratio: 1/1) {
+  :root[data-art="orrery"] .coming-soon { left: 62%; height: 50%; }
+}
+
+/* ---- What each version leaves out ---- */
+:root[data-version="fire"] .people-box { display: none; }
+:root[data-version="static"] .sky-lit,
+:root[data-version="static"] .stars-lit,
+:root[data-version="static"] .text-fire,
+:root[data-version="static"] .opt-glow,
+:root[data-version="static"] .opt-flames,
+:root[data-version="static"] .torch,
+:root[data-version="static"] .lit canvas.fire { display: none; }
+:root[data-version="static"] .splash-lit { mix-blend-mode: normal; }   /* splash shown as painted */
+
+/* ---- Style and title switchers (bottom right) ---- */
+.switches {
+  position: fixed; right: 12px; bottom: 12px; z-index: 10;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  font: 13px system-ui, sans-serif;
+}
+.switches [role="group"] {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; padding: 5px;
+  background: rgba(25,25,25,.8); border-radius: 8px;
+}
+.switches button {
+  font: inherit; color: #eee; background: #333; cursor: pointer;
+  border: 1px solid #666; border-radius: 5px; padding: 4px 10px;
+}
+.switches button[aria-pressed="true"] { background: #b35a12; border-color: #e08a3a; }
+
+@media (max-width: 600px) {
+  .switches { font-size: 11px; right: 6px; bottom: 6px; gap: 3px; }
+  .switches [role="group"] { gap: 2px; padding: 3px; }
+  .switches button { padding: 2px 5px; }
+}
+
+/* ---- Tuning panel (only with ?tune in the address) ---- */
+.tuning {
+  position: fixed; left: 12px; bottom: 12px; z-index: 10;
+  max-height: calc(100vh - 24px); overflow: auto;
+  background: rgba(30,30,30,.88); color: #ddd;
+  font: 13px system-ui, sans-serif;
+  padding: 10px 12px; border-radius: 8px;
+  display: grid; grid-template-columns: auto 140px 2.5em; gap: 6px 8px; align-items: center;
+}

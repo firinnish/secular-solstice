@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-version="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- Saved copy of the 2026 fire design (not linked from the main site). -->
+<title>Secular Solstice</title>
+<!-- ?v=... : bump these numbers whenever style.css / scene.js change, so browsers fetch the new copy -->
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+
+<!-- Effects used by the page (invisible) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Stars: hide light below the threshold, make light above it fully bright (set by scene.js) -->
+  <filter id="star-threshold" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncR type="linear"/><feFuncG type="linear"/><feFuncB type="linear"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<div class="scene">
+  <!-- Top 25%: sky painting (dim, brightening where the fire reaches) and stars -->
+  <div class="sky-band">
+    <img class="sky-base" src="sky-band.png" alt="">
+    <div class="lit sky-lit">
+      <img src="sky-band.png" alt="">
+      <canvas class="fire"></canvas>
+    </div>
+    <img class="stars-base" src="stars-band.png" alt="">
+    <div class="lit stars-lit">
+      <img src="stars-band.png" alt="">
+      <canvas class="fire"></canvas>
+    </div>
+  </div>
+
+  <!-- Warm firelight over the whole background -->
+  <div class="layer opt-glow"><canvas class="fire"></canvas></div>
+
+  <!-- Visible flames rising from the bottom edge -->
+  <div class="layer opt-flames"><canvas class="fire"></canvas></div>
+
+  <!-- Bottom 25%: the people, with flickering torches -->
+  <div class="people-box">
+    <div class="torch left"></div>
+    <div class="torch right"></div>
+    <img class="people-base" src="people-base.png" alt="">
+    <img class="flame left" src="flame-left.png" alt="">
+    <img class="flame right" src="flame-right.png" alt="">
+  </div>
+
+  <!-- Orrery styles: painting on the right, title and menu on the left.
+       "lazy" = only downloaded if one of these styles is shown. -->
+  <div class="stage">
+    <div class="orrery-box">
+      <img class="orrery-base" src="painting_enlightenmnt.png" alt="" loading="lazy">
+      <div class="lit orrery-lit">
+        <img src="painting_enlightenmnt.png" alt="" loading="lazy">
+        <canvas class="fire"></canvas>
+      </div>
+    </div>
+
+    <div class="otitle" role="heading" aria-level="1">
+      <img class="otitle-base" src="fire_2026_title_and_year.png" alt="Secular Solstice 2026" loading="lazy">
+      <div class="lit otitle-lit">
+        <img src="fire_2026_title_and_year.png" alt="" loading="lazy">
+        <canvas class="fire"></canvas>
+      </div>
+      <div class="text-fire" aria-hidden="true"><canvas class="fire"></canvas></div>
+    </div>
+
+    <nav class="omenu" aria-label="Main">
+      <div class="row">
+        <a href="#home" data-page="home"><img src="home_button_fire.png" alt="Home" style="--n:186" loading="lazy"></a>
+        <a href="https://www.eventbrite.com/e/bay-area-secular-solstice-2026-tickets-2004527583964" target="_blank" rel="noopener"><img src="tickets_button_fire.png" alt="Tickets" style="--n:233" loading="lazy"></a>
+        <a href="https://open.spotify.com/playlist/4cjj2xFFtVw1xn0FonQDgu?si=fca6d054ec1f41da" target="_blank" rel="noopener"><img src="playlists_button_fire.png" alt="Playlist" style="--n:257" loading="lazy"></a>
+        <a href="#faq" data-page="faq"><img src="faq_button_fire.png" alt="FAQ" style="--n:160" loading="lazy"></a>
+      </div>
+      <div class="row">
+        <a href="#program" data-page="program"><img src="programs_button_fire.png" alt="Programs" style="--n:286" loading="lazy"></a>
+        <a href="https://partiful.com/events/QCfT35d3zo9BMti8f3sm/" target="_blank" rel="noopener"><img src="partiful_button_fire.png" alt="Partiful" style="--n:240" loading="lazy"></a>
+        <a href="https://www.lesswrong.com/events/umzGbxosnsxKPLQpX/bay-area-winter-solstice" target="_blank" rel="noopener"><img src="lesswrong_button_fire.png" alt="LessWrong" style="--n:327" loading="lazy"></a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Program page: replaces the people -->
+  <p class="coming-soon">Coming soon</p>
+
+  <!-- Middle 50%: year, title, menu -->
+  <div class="middle">
+    <!-- 2026: same treatment as the title lettering -->
+    <div class="year">
+      <img class="text-base" src="2026.png" alt="2026">
+      <div class="text-fire" aria-hidden="true"><canvas class="fire"></canvas></div>
+    </div>
+
+    <!-- Title and menu share one box: the menu overlaps the bottom of the title -->
+    <div class="title-area">
+
+    <!-- Title 1: splash (only where firelit), lettering, fire glowing through the lettering -->
+    <div class="title-box t1" role="heading" aria-level="1">
+      <div class="lit splash-lit">
+        <img src="smudge.png" alt="">
+        <canvas class="fire"></canvas>
+      </div>
+      <img class="text-base" src="text.png" alt="Secular Solstice">
+      <div class="text-fire" aria-hidden="true"><canvas class="fire"></canvas></div>
+    </div>
+
+    <!-- Title 2: same layers, new lettering and splash -->
+    <div class="title-box t2" role="heading" aria-level="1">
+      <div class="lit splash-lit">
+        <img src="title-b-splash.png" alt="">
+        <canvas class="fire"></canvas>
+      </div>
+      <img class="text-base" src="title-b-text.png" alt="Secular Solstice">
+      <div class="text-fire" aria-hidden="true"><canvas class="fire"></canvas></div>
+    </div>
+
+    <!-- Menu: the "t" tail of Solstice runs down between Auditions and Playlist -->
+    <nav class="menu" aria-label="Main">
+      <div class="group left">
+        <a href="#home" data-page="home"><img src="menu/home.png" alt="Home"></a>
+        <a href="https://www.eventbrite.com/e/bay-area-secular-solstice-2026-tickets-2004527583964" target="_blank" rel="noopener"><img src="menu/tickets.png" alt="Tickets"></a>
+        <a href="https://partiful.com/events/QCfT35d3zo9BMti8f3sm/" target="_blank" rel="noopener"><img src="menu/partiful.png" alt="Partiful"></a>
+        <a href="#program" data-page="program"><img src="menu/program.png" alt="Program"></a>
+        <a href="https://www.lesswrong.com/posts/YXe6Ni3vMCYdNWmqN/bay-area-solstice-2026-auditions" target="_blank" rel="noopener"><img src="menu/auditions.png" alt="Auditions"></a>
+      </div>
+      <div class="group right">
+        <a href="https://open.spotify.com/playlist/4cjj2xFFtVw1xn0FonQDgu?si=fca6d054ec1f41da" target="_blank" rel="noopener"><img src="menu/playlist.png" alt="Playlist"></a>
+        <a href="https://www.lesswrong.com/events/umzGbxosnsxKPLQpX/bay-area-winter-solstice" target="_blank" rel="noopener"><img src="menu/lesswrong.png" alt="LessWrong"></a>
+      </div>
+    </nav>
+    </div>
+  </div>
+</div>
+
+<!-- Switchers for feedback (bottom right) -->
+<div class="switches">
+  <div class="style-switch" role="group" aria-label="Animation style">
+    <button type="button" data-style="glow">Glow</button>
+    <button type="button" data-style="glow2">Glow 2</button>
+    <button type="button" data-style="fire">Fire</button>
+    <button type="button" data-style="static">Static</button>
+    <button type="button" data-style="orrery">Orrery</button>
+    <button type="button" data-style="orrery-static">Orrery static</button>
+  </div>
+  <div class="title-switch" role="group" aria-label="Title style">
+    <button type="button" data-title="1">Title 1</button>
+    <button type="button" data-title="2">Title 2</button>
+  </div>
+</div>
+
+<script src="scene.js?v=8"></script>
+</body>
+</html>
