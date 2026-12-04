@@ -56,7 +56,9 @@ body { overflow: hidden; }
    by retro.js (an SVG in each button) so the slants stay the same at every size. ---- */
 .menu {
   left: calc(var(--x0) + 567 * var(--u)); top: calc(var(--y0) + 302 * var(--u));
-  width: calc(788 * var(--u));
+  /* Both rows are this long, so they end at the same point: the shorter row's natural length,
+     with the lettering sized (48.4) so the longer row fits it too */
+  width: calc(976 * var(--u));
   display: flex; flex-direction: column; gap: calc(27 * var(--u));
   --btn-h: calc(96 * var(--u));
   --slant: calc(37 * var(--u));
@@ -67,7 +69,7 @@ body { overflow: hidden; }
   height: var(--btn-h);
   display: flex; align-items: center; justify-content: center;
   padding: 0 calc(var(--slant) + 10 * var(--u));
-  font: normal calc(50 * var(--u)) / 1 "Unica One", "Arial Narrow", sans-serif;
+  font: normal calc(48.4 * var(--u)) / 1 "Unica One", "Arial Narrow", sans-serif;
   letter-spacing: 0.02em;
   color: var(--ink); text-decoration: none;
   white-space: nowrap;
