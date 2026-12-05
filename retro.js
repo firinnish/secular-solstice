@@ -17,7 +17,7 @@
     }
   }
   setPage();
-  addEventListener('hashchange', setPage);
+  addEventListener('hashchange', () => { setPage(); drawButtons(); });
 
   // ---------- Accessibility mode ----------
   const toggle = document.querySelector('.a11y-toggle');
@@ -44,12 +44,18 @@
     a.append(svg, label);
   }
   function drawButtons() {
-    for (const row of document.querySelectorAll('.menu .row')) {
-      const items = [...row.children];
+    // Group the buttons by the line they're actually on (the FAQ page puts all of them on one).
+    const lines = new Map();
+    for (const a of document.querySelectorAll('.menu a')) {
+      const top = Math.round(a.getBoundingClientRect().top);
+      if (!lines.has(top)) lines.set(top, []);
+      lines.get(top).push(a);
+    }
+    for (const items of lines.values()) {
       items.forEach((a, i) => {
         const w = a.offsetWidth, h = a.offsetHeight;
         if (!w || !h) return;
-        const cs = getComputedStyle(a.parentElement.parentElement);
+        const cs = getComputedStyle(a.closest('.menu'));
         const k = parseFloat(cs.getPropertyValue('--slant')) || h * 0.39;
         const first = i === 0, last = i === items.length - 1;
         const pts = [

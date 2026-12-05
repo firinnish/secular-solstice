@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital@0;1&family=IM+Fell+English:ital@0;1&family=Marcellus+SC&family=Unica+One&display=swap">
 <!-- ?v=... : bump these numbers whenever retro.css / retro.js change, so browsers fetch the new copy -->
-<link rel="stylesheet" href="retro.css?v=9">
+<link rel="stylesheet" href="retro.css?v=10">
 </head>
 <body>
 
@@ -23,6 +23,10 @@
   <!-- Background diagrams (hidden in accessibility mode) -->
   <img class="drawing shuttle" src="lightmode_retrofuturist/shuttle_gradient_whitebg.webp" alt="">
   <img class="drawing telescope" src="lightmode_retrofuturist/telescope_creditNOIRlab_smaller.webp" alt="">
+  <!-- FAQ page diagrams ("lazy" = only downloaded when the FAQ is shown) -->
+  <img class="drawing faq-art comets" src="lightmode_retrofuturist/comets.png" alt="" loading="lazy">
+  <img class="drawing faq-art saturn" src="lightmode_retrofuturist/saturn_system.png" alt="" loading="lazy">
+  <img class="drawing faq-art colosseum" src="lightmode_retrofuturist/rome_colosseum.png" alt="" loading="lazy">
 
   <h1 class="title">
     <img class="title-img" src="lightmode_retrofuturist/secularsolstice_title.png" alt="Secular Solstice">
@@ -63,14 +67,22 @@
 
     <!-- FAQ -->
     <section class="page page-faq">
-      <h2>What do the different ticket prices mean?</h2>
-      <p>Community members are encouraged to pay less if they are experiencing financial hardship, and pay more if they would like to support the event. There is no difference in what you get at each price point.</p>
-      <h2>How do I get to the event?</h2>
-      <p>A shuttle will run from <a href="https://lighthaven.space/" target="_blank" rel="noopener">Lighthaven</a> to the event venue in a loop, starting at 5pm. <a href="https://thefreight.org/" target="_blank" rel="noopener">The Freight</a> is also a three minute walk from the Downtown Berkeley station.</p>
-      <h2>Will there be an afterparty?</h2>
-      <p>Yes, at <a href="https://lighthaven.space/" target="_blank" rel="noopener">Lighthaven</a>. The Partiful is <a href="https://partiful.com/e/og97QmMhiLB9ucsBGs3A" target="_blank" rel="noopener">here</a>.</p>
-      <h2>Is the Freight an accessible venue?</h2>
-      <p><a href="https://thefreight.org/" target="_blank" rel="noopener">The Freight</a> is a wheelchair-accessible venue, and we will have space set aside for anyone who needs a quiet space to recharge. For other accessibility needs, please <a href="https://forms.gle/HHswdFCBbpzDGcCp9" target="_blank" rel="noopener">contact us</a>.</p>
+      <div class="qa">
+        <h2>What do the different ticket prices mean?</h2>
+        <p>Community members are encouraged to pay less if they are experiencing financial hardship, and pay more if they would like to support the event. There is no difference in what you get at each price point.</p>
+      </div>
+      <div class="qa">
+        <h2>How do I get to the event?</h2>
+        <p>A shuttle will run from <a href="https://lighthaven.space/" target="_blank" rel="noopener">Lighthaven</a> to the event venue in a loop, starting at 5pm. <a href="https://thefreight.org/" target="_blank" rel="noopener">The Freight</a> is also a three minute walk from the Downtown Berkeley station.</p>
+      </div>
+      <div class="qa">
+        <h2>Will there be an afterparty?</h2>
+        <p>Yes, at <a href="https://lighthaven.space/" target="_blank" rel="noopener">Lighthaven</a>. The Partiful is <a href="https://partiful.com/e/og97QmMhiLB9ucsBGs3A" target="_blank" rel="noopener">here</a>.</p>
+      </div>
+      <div class="qa">
+        <h2>Is the Freight an accessible venue?</h2>
+        <p><a href="https://thefreight.org/" target="_blank" rel="noopener">The Freight</a> is a wheelchair-accessible venue, and we will have space set aside for anyone who needs a quiet space to recharge. For other accessibility needs, please <a href="https://forms.gle/HHswdFCBbpzDGcCp9" target="_blank" rel="noopener">contact us</a>.</p>
+      </div>
     </section>
   </main>
 
@@ -83,6 +95,6 @@
   </footer>
 </div>
 
-<script src="retro.js?v=2"></script>
+<script src="retro.js?v=3"></script>
 </body>
 </html>

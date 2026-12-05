@@ -38,6 +38,7 @@ body { overflow: hidden; }
   left: calc(var(--x0) + 1245 * var(--u)); top: calc(var(--y0) + 492 * var(--u) - var(--w) * 794 / 1058); width: var(--w);
 }
 .drawing   { display: block; height: auto; pointer-events: none; }
+.faq-art   { display: none; }
 
 .title { left: calc(var(--x0) + 530 * var(--u)); top: calc(var(--y0) + 200 * var(--u)); width: calc(778 * var(--u)); font-weight: normal; }
 .title-img { display: block; width: 100%; height: auto; }
@@ -148,6 +149,34 @@ body { overflow: hidden; }
 }
 :root[data-a11y] .a11y-toggle { font-weight: bold; color: var(--ink); }
 
+/* ---- FAQ page: a bigger box for the text, all buttons in one row, its own diagrams.
+   Laid out from the FAQ sketch (also 2000 x 1055). Not on phones (see further down). ---- */
+@media not all and (max-aspect-ratio: 3/4) {
+  :root[data-page="faq"] .stage { --x0: calc(50vw - 1000 * var(--u)); }
+  :root[data-page="faq"] .telescope,
+  :root[data-page="faq"] .shuttle { display: none; }
+  :root[data-page="faq"] .faq-art { display: block; }
+  :root[data-page="faq"] .comets    { left: calc(var(--x0) - 156 * var(--u)); top: calc(var(--y0) + 24 * var(--u));   width: calc(717 * var(--u)); }
+  :root[data-page="faq"] .saturn    { left: calc(var(--x0) + 1226 * var(--u)); top: calc(var(--y0) - 145 * var(--u)); width: calc(805 * var(--u)); }
+  :root[data-page="faq"] .colosseum { left: calc(var(--x0) + 978 * var(--u)); top: calc(var(--y0) + 836 * var(--u));  width: calc(736 * var(--u)); }
+  :root[data-page="faq"] .title { left: calc(var(--x0) + 118 * var(--u)); top: calc(var(--y0) + 69 * var(--u)); width: calc(698 * var(--u)); }
+  :root[data-page="faq"] .frame { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 147 * var(--u)); width: calc(1848 * var(--u)); height: calc(853 * var(--u)); }
+  /* One row: the two rows become one bar, so "solstice" and "FAQ" meet at a slant */
+  :root[data-page="faq"] .menu {
+    left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 172 * var(--u)); width: calc(1736 * var(--u));
+    flex-direction: row; gap: calc(30 * var(--u) - var(--slant));
+    --btn-h: calc(88 * var(--u));
+  }
+  :root[data-page="faq"] .menu .row { display: contents; }
+  :root[data-page="faq"] .menu a { font-size: calc(41 * var(--u));   /* largest size at which all eight fit in one row */ }
+  :root[data-page="faq"] .content { left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 300 * var(--u)); width: calc(1736 * var(--u)); height: calc(520 * var(--u)); }
+  :root[data-page="faq"] .page-faq { column-count: 2; column-gap: calc(90 * var(--u)); }
+  :root[data-page="faq"] .page-faq p { max-width: none; font-size: max(15px, calc(30 * var(--u))); margin-bottom: calc(28 * var(--u)); }
+  :root[data-page="faq"] .page-faq h2 { font-size: max(17px, calc(40 * var(--u))); }
+  :root[data-page="faq"] .footline { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 1010 * var(--u)); width: calc(1848 * var(--u)); justify-content: flex-start; }
+}
+.qa { break-inside: avoid; }
+
 /* ---- Tall screens (phones): same pieces, stacked in a narrower layout (1000 wide) ---- */
 @media (max-aspect-ratio: 3/4) {
   .stage {
@@ -173,4 +202,11 @@ body { overflow: hidden; }
   :root[data-a11y] .phone-text { display: none; }
   .shuttle   { top: calc(var(--y0) - 40 * var(--u)); }
   :root[data-a11y] .title-text { font-size: calc(70 * var(--u)); }
+  /* FAQ on phones: same stacked layout, with the FAQ diagrams instead */
+  :root[data-page="faq"] .telescope,
+  :root[data-page="faq"] .shuttle { display: none; }
+  :root[data-page="faq"] .faq-art { display: block; }
+  :root[data-page="faq"] .comets    { left: calc(-170 * var(--u)); top: calc(var(--y0) + 20 * var(--u));   width: calc(560 * var(--u)); }
+  :root[data-page="faq"] .saturn    { left: calc(330 * var(--u));  top: calc(var(--y0) - 20 * var(--u));   width: calc(720 * var(--u)); }
+  :root[data-page="faq"] .colosseum { left: calc(120 * var(--u));  top: calc(var(--y0) + 1660 * var(--u)); width: calc(760 * var(--u)); }
 }
