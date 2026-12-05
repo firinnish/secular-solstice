@@ -175,20 +175,21 @@ body { overflow: hidden; }
      same padding as the others instead of the row-end padding. */
   :root[data-page="faq"] .menu .row:first-child a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
   :root[data-page="faq"] .menu .row:last-child a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
+  :root[data-page="faq"] .footline { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 1010 * var(--u)); width: calc(1848 * var(--u)); }
   :root[data-page="faq"] .content { left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 300 * var(--u)); width: calc(1736 * var(--u)); height: calc(520 * var(--u)); }
   :root[data-page="faq"] .page-faq { column-count: 2; column-gap: calc(90 * var(--u)); }
   :root[data-page="faq"] .page-faq p { max-width: none; font-size: max(15px, calc(30 * var(--u))); margin-bottom: calc(28 * var(--u)); }
   :root[data-page="faq"] .page-faq h2 { font-size: max(17px, calc(40 * var(--u))); }
 }
 
-/* FAQ credits sit at the end of the FAQ text; the line under the box (credits for the other
-   diagrams, and the accessibility button) isn't shown on the FAQ page. */
-:root[data-page="faq"] .footline { display: none; }
-.faq-credits {
-  break-inside: avoid; margin: 0; padding-top: 0.6em;
-  font: max(11px, calc(19 * var(--u))) / 1.4 Verdana, Geneva, sans-serif; color: #444;
-}
+/* The line under the box: on the FAQ page it shows only the FAQ diagrams' credits
+   (no NASA/NoirLab credits, no accessibility button). */
+.faq-credits { display: none; margin: 0; }
 .faq-credits a { color: inherit; }
+:root[data-page="faq"] .footline .credits,
+:root[data-page="faq"] .footline .divider,
+:root[data-page="faq"] .footline .a11y-toggle { display: none; }
+:root[data-page="faq"] .faq-credits { display: block; font-size: max(9px, 0.7em); }   /* smaller, so it sits over less of the Colosseum */
 
 /* ---- Tall screens (phones): same pieces, stacked in a narrower layout (1000 wide) ---- */
 @media (max-aspect-ratio: 3/4) {
@@ -225,6 +226,7 @@ body { overflow: hidden; }
   :root[data-page="faq"] .stage   { --fh: min(1350 * var(--u), 100 * var(--vh) - var(--y0) - 440 * var(--u) - 2 * var(--vh)); }
   :root[data-page="faq"] .frame   { height: var(--fh); }
   :root[data-page="faq"] .content { height: calc(var(--fh) - 320 * var(--u)); }
+  :root[data-page="faq"] .footline { top: calc(var(--y0) + 440 * var(--u) + var(--fh) + 18 * var(--u)); justify-content: flex-end; }
   :root[data-page="faq"] .colosseum { left: calc(120 * var(--u));  top: max(var(--y0) + 1660 * var(--u), 100 * var(--vh) - 0.8 * 760 * var(--u) * 631 / 1145); width: calc(760 * var(--u)); }
 }
 
@@ -268,6 +270,6 @@ body { overflow: hidden; }
   :root[data-page="faq"] .page-faq { column-count: 1; }
   :root[data-page="faq"] .page-faq h2 { font-size: clamp(17px, 2.5vw, 32px); }
   :root[data-page="faq"] .page-faq p { max-width: none; font-size: clamp(15px, 2vw, 24px); margin-bottom: 1em; }
-  :root[data-page="faq"] .faq-credits { font-size: clamp(11px, 1.4vw, 15px); }
+  :root[data-page="faq"] .footline { left: 4vw; width: 93.8vw; top: calc(var(--fbot) + 1.2 * var(--vh)); font-size: clamp(11px, 1.5vw, 16px); }
 }
 .qa { break-inside: avoid; }
