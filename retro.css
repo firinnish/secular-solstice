@@ -244,7 +244,8 @@ body { overflow: hidden; }
   :root[data-page="faq"] .telescope,
   :root[data-page="faq"] .shuttle { display: none; }
   :root[data-page="faq"] .faq-art { display: block; }
-  :root[data-page="faq"] .comets    { left: -12.2vw; top: calc(var(--ftop) - 3 * var(--vh) - 12.3vw); width: 48vw; }
+  /* The comets' centre (46% of the way down the image) lines up with the middle of "home", as on wide screens */
+  :root[data-page="faq"] .comets    { left: -12.2vw; top: calc(var(--ftop) + 1.6 * var(--vh) + 44 * var(--u) - 0.463 * 48vw * 0.5778); width: 48vw; }
   :root[data-page="faq"] .saturn    { left: 48.6vw; top: calc(var(--ftop) - 10 * var(--vh) - 13.2vw); width: 60vw; }
   :root[data-page="faq"] .colosseum { left: 43.5vw; top: calc(100 * var(--vh) - 0.8 * 48.5vw * 631 / 1145); width: 48.5vw; }
   :root[data-page="faq"] .title { left: 3.4vw; top: calc(var(--ftop) - 1 * var(--vh) - min(40vw, 700px) * 104 / 1589); width: min(40vw, 700px); }
