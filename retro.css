@@ -176,7 +176,7 @@ body { overflow: hidden; }
   :root[data-page="faq"] .menu .row:first-child a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
   :root[data-page="faq"] .menu .row:last-child a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
   :root[data-page="faq"] .footline { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 1010 * var(--u)); width: calc(1848 * var(--u)); }
-  :root[data-page="faq"] .content { left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 300 * var(--u)); width: calc(1736 * var(--u)); height: calc(520 * var(--u)); }
+  :root[data-page="faq"] .content { left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 300 * var(--u)); width: calc(1736 * var(--u)); height: calc(650 * var(--u)); }
   :root[data-page="faq"] .page-faq { column-count: 2; column-gap: calc(90 * var(--u)); }
   :root[data-page="faq"] .page-faq p { max-width: none; font-size: max(15px, calc(30 * var(--u))); margin-bottom: calc(28 * var(--u)); }
   :root[data-page="faq"] .page-faq h2 { font-size: max(17px, calc(40 * var(--u))); }
