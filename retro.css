@@ -105,6 +105,20 @@ body { overflow: hidden; }
   margin: 0; padding-top: calc(90 * var(--u)); text-align: center;
   font: normal calc(80 * var(--u)) / 1 "Unica One", "Arial Narrow", sans-serif;
 }
+/* Program page: download link, then the eight pages as thumbnails (click to enlarge) */
+.program-download {
+  margin: 0 0 calc(20 * var(--u)); text-align: center;
+  font: max(15px, calc(30 * var(--u))) / 1.3 Cardo, Georgia, serif;
+}
+.program-download a { color: inherit; }
+.program-pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(30 * var(--u)); }
+.program-pages a { display: block; }
+.program-pages img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px #bbb; }
+.program-pages a:hover img, .program-pages a:focus-visible img { box-shadow: 0 0 0 max(2px, 4 * var(--u)) var(--ink); }
+.program-pages a:focus-visible { outline: none; }
+@media (max-aspect-ratio: 3/4) and (max-width: 480px) { .program-pages { grid-template-columns: repeat(2, 1fr); } }
+:root[data-a11y] .program-download { font-family: Verdana, Geneva, sans-serif; }
+
 /* Volunteer page: one short message, centred in the box */
 .page-volunteer { height: 100%; }
 .page-volunteer p {
@@ -159,34 +173,35 @@ body { overflow: hidden; }
 }
 :root[data-a11y] .a11y-toggle { font-weight: bold; color: var(--ink); }
 
-/* ---- FAQ page: a bigger box for the text, all buttons in one row, its own diagrams.
+/* ---- Info (FAQ) and program pages (marked data-big by retro.js): a bigger box, all buttons
+   in one row, their own diagrams.
    Laid out from the FAQ sketch (also 2000 x 1055). Not on phones (see further down). ---- */
 @media not all and (max-aspect-ratio: 3/4) {
-  :root[data-page="faq"] .stage { --x0: calc(50vw - 1000 * var(--u)); }
-  :root[data-page="faq"] .telescope,
-  :root[data-page="faq"] .shuttle { display: none; }
-  :root[data-page="faq"] .faq-art { display: block; }
-  :root[data-page="faq"] .comets    { left: calc(var(--x0) - 156 * var(--u)); top: calc(var(--y0) + 24 * var(--u));   width: calc(717 * var(--u)); }
+  :root[data-big] .stage { --x0: calc(50vw - 1000 * var(--u)); }
+  :root[data-big] .telescope,
+  :root[data-big] .shuttle { display: none; }
+  :root[data-big] .faq-art { display: block; }
+  :root[data-big] .comets    { left: calc(var(--x0) - 156 * var(--u)); top: calc(var(--y0) + 24 * var(--u));   width: calc(717 * var(--u)); }
   /* Saturn always runs off the right edge (by at least 7% of its width), the Colosseum always
      off the bottom (by at least 15% of its height: it's 405.6 units tall). */
-  :root[data-page="faq"] .saturn    { left: max(var(--x0) + 1226 * var(--u), 100vw - 0.93 * 805 * var(--u)); top: calc(var(--y0) - 145 * var(--u)); width: calc(805 * var(--u)); }
-  :root[data-page="faq"] .colosseum { left: calc(var(--x0) + 978 * var(--u)); top: max(var(--y0) + 836 * var(--u), 100 * var(--vh) - 0.85 * 405.6 * var(--u)); width: calc(736 * var(--u)); }
-  :root[data-page="faq"] .title { left: calc(var(--x0) + 118 * var(--u)); top: calc(var(--y0) + 69 * var(--u)); width: calc(698 * var(--u)); }
-  :root[data-page="faq"] .frame { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 147 * var(--u)); width: calc(1848 * var(--u)); height: calc(853 * var(--u)); }
+  :root[data-big] .saturn    { left: max(var(--x0) + 1226 * var(--u), 100vw - 0.93 * 805 * var(--u)); top: calc(var(--y0) - 145 * var(--u)); width: calc(805 * var(--u)); }
+  :root[data-big] .colosseum { left: calc(var(--x0) + 978 * var(--u)); top: max(var(--y0) + 836 * var(--u), 100 * var(--vh) - 0.85 * 405.6 * var(--u)); width: calc(736 * var(--u)); }
+  :root[data-big] .title { left: calc(var(--x0) + 118 * var(--u)); top: calc(var(--y0) + 69 * var(--u)); width: calc(698 * var(--u)); }
+  :root[data-big] .frame { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 147 * var(--u)); width: calc(1848 * var(--u)); height: calc(853 * var(--u)); }
   /* One row: the two rows become one bar, so "solstice" and "info" meet at a slant */
-  :root[data-page="faq"] .menu {
+  :root[data-big] .menu {
     left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 172 * var(--u)); width: calc(1736 * var(--u));
     flex-direction: row; gap: calc(30 * var(--u) - var(--slant));
     --btn-h: calc(88 * var(--u));
   }
-  :root[data-page="faq"] .menu .row { display: contents; }
-  :root[data-page="faq"] .menu a { font-size: calc(38.3 * var(--u));   /* largest size at which all eight fit in one row (38.3 since "FAQ" became "info") */ }
+  :root[data-big] .menu .row { display: contents; }
+  :root[data-big] .menu a { font-size: calc(38.3 * var(--u));   /* largest size at which all eight fit in one row (38.3 since "FAQ" became "info") */ }
   /* In one row, "solstice" and "info" are middle buttons (slanted both sides), so they get the
      same padding as the others instead of the row-end padding. */
-  :root[data-page="faq"] .menu .row:first-child a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
-  :root[data-page="faq"] .menu .row:last-child a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
-  :root[data-page="faq"] .footline { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 1010 * var(--u)); width: calc(1848 * var(--u)); }
-  :root[data-page="faq"] .content { left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 300 * var(--u)); width: calc(1736 * var(--u)); height: calc(650 * var(--u)); }
+  :root[data-big] .menu .row:first-child a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
+  :root[data-big] .menu .row:last-child a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
+  :root[data-big] .footline { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 1010 * var(--u)); width: calc(1848 * var(--u)); }
+  :root[data-big] .content { left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 300 * var(--u)); width: calc(1736 * var(--u)); height: calc(650 * var(--u)); }
   :root[data-page="faq"] .page-faq { column-count: 2; column-gap: calc(90 * var(--u)); }
   :root[data-page="faq"] .page-faq p { max-width: none; font-size: max(15px, calc(30 * var(--u))); margin-bottom: calc(28 * var(--u)); }
   :root[data-page="faq"] .page-faq h2 { font-size: max(17px, calc(40 * var(--u))); }
@@ -196,10 +211,10 @@ body { overflow: hidden; }
    (no NASA/NoirLab credits, no accessibility button). */
 .faq-credits { display: none; margin: 0; }
 .faq-credits a { color: inherit; }
-:root[data-page="faq"] .footline .credits,
-:root[data-page="faq"] .footline .divider,
-:root[data-page="faq"] .footline .a11y-toggle { display: none; }
-:root[data-page="faq"] .faq-credits { display: block; font-size: max(9px, 0.7em); }   /* smaller, so it sits over less of the Colosseum */
+:root[data-big] .footline .credits,
+:root[data-big] .footline .divider,
+:root[data-big] .footline .a11y-toggle { display: none; }
+:root[data-big] .faq-credits { display: block; font-size: max(9px, 0.7em); }   /* smaller, so it sits over less of the Colosseum */
 
 /* ---- Tall screens (phones): same pieces, stacked in a narrower layout (1000 wide) ---- */
 @media (max-aspect-ratio: 3/4) {
@@ -227,17 +242,17 @@ body { overflow: hidden; }
   .shuttle   { top: calc(var(--y0) - 40 * var(--u)); }
   :root[data-a11y] .title-text { font-size: calc(70 * var(--u)); }
   /* FAQ on phones: same stacked layout, with the FAQ diagrams instead */
-  :root[data-page="faq"] .telescope,
-  :root[data-page="faq"] .shuttle { display: none; }
-  :root[data-page="faq"] .faq-art { display: block; }
-  :root[data-page="faq"] .comets    { left: calc(-170 * var(--u)); top: calc(var(--y0) + 20 * var(--u));   width: calc(560 * var(--u)); }
-  :root[data-page="faq"] .saturn    { left: calc(330 * var(--u));  top: calc(var(--y0) - 20 * var(--u));   width: calc(720 * var(--u)); }
+  :root[data-big] .telescope,
+  :root[data-big] .shuttle { display: none; }
+  :root[data-big] .faq-art { display: block; }
+  :root[data-big] .comets    { left: calc(-170 * var(--u)); top: calc(var(--y0) + 20 * var(--u));   width: calc(560 * var(--u)); }
+  :root[data-big] .saturn    { left: calc(330 * var(--u));  top: calc(var(--y0) - 20 * var(--u));   width: calc(720 * var(--u)); }
   /* No line under the box on the FAQ page, so the box (and the text area) can be taller */
-  :root[data-page="faq"] .stage   { --fh: min(1350 * var(--u), 100 * var(--vh) - var(--y0) - 440 * var(--u) - 2 * var(--vh)); }
-  :root[data-page="faq"] .frame   { height: var(--fh); }
-  :root[data-page="faq"] .content { height: calc(var(--fh) - 320 * var(--u)); }
-  :root[data-page="faq"] .footline { top: calc(var(--y0) + 440 * var(--u) + var(--fh) + 18 * var(--u)); justify-content: flex-end; }
-  :root[data-page="faq"] .colosseum { left: calc(120 * var(--u));  top: max(var(--y0) + 1660 * var(--u), 100 * var(--vh) - 0.8 * 760 * var(--u) * 631 / 1145); width: calc(760 * var(--u)); }
+  :root[data-big] .stage   { --fh: min(1350 * var(--u), 100 * var(--vh) - var(--y0) - 440 * var(--u) - 2 * var(--vh)); }
+  :root[data-big] .frame   { height: var(--fh); }
+  :root[data-big] .content { height: calc(var(--fh) - 320 * var(--u)); }
+  :root[data-big] .footline { top: calc(var(--y0) + 440 * var(--u) + var(--fh) + 18 * var(--u)); justify-content: flex-end; }
+  :root[data-big] .colosseum { left: calc(120 * var(--u));  top: max(var(--y0) + 1660 * var(--u), 100 * var(--vh) - 0.8 * 760 * var(--u) * 631 / 1145); width: calc(760 * var(--u)); }
 }
 
 /* (Kept last so it wins over the phone rules above for windows wider than a phone.) */
@@ -245,35 +260,35 @@ body { overflow: hidden; }
    window, the buttons stay in one row, the text is one column. --u here is sized so the eight
    buttons exactly fill the row, with the same proportions as the wide layout. ---- */
 @media (max-aspect-ratio: 3/2) and (min-width: 481px) {
-  :root[data-page="faq"] .stage {
+  :root[data-big] .stage {
     --u: calc(91.4vw / 1736);
     --line: max(2px, 5 * var(--u));
     --ftop: max(13 * var(--vh), 8.5vw);            /* top of the box */
     --fbot: calc(90 * var(--vh));                  /* bottom of the box */
   }
-  :root[data-page="faq"] .telescope,
-  :root[data-page="faq"] .shuttle { display: none; }
-  :root[data-page="faq"] .faq-art { display: block; }
+  :root[data-big] .telescope,
+  :root[data-big] .shuttle { display: none; }
+  :root[data-big] .faq-art { display: block; }
   /* The comets' centre (46% of the way down the image) lines up with the middle of "home", as on wide screens */
-  :root[data-page="faq"] .comets    { left: -12.2vw; top: calc(var(--ftop) + 1.6 * var(--vh) + 44 * var(--u) - 0.463 * 48vw * 0.5778); width: 48vw; }
-  :root[data-page="faq"] .saturn    { left: 48.6vw; top: calc(var(--ftop) - 10 * var(--vh) - 13.2vw); width: 60vw; }
-  :root[data-page="faq"] .colosseum { left: 43.5vw; top: calc(100 * var(--vh) - 0.8 * 48.5vw * 631 / 1145); width: 48.5vw; }
-  :root[data-page="faq"] .title { left: 3.4vw; top: calc(var(--ftop) - 1 * var(--vh) - min(40vw, 700px) * 104 / 1589); width: min(40vw, 700px); }
-  :root[data-page="faq"] .frame { left: 4vw; top: var(--ftop); width: 93.8vw; height: calc(var(--fbot) - var(--ftop)); }
-  :root[data-page="faq"] .menu {
+  :root[data-big] .comets    { left: -12.2vw; top: calc(var(--ftop) + 1.6 * var(--vh) + 44 * var(--u) - 0.463 * 48vw * 0.5778); width: 48vw; }
+  :root[data-big] .saturn    { left: 48.6vw; top: calc(var(--ftop) - 10 * var(--vh) - 13.2vw); width: 60vw; }
+  :root[data-big] .colosseum { left: 43.5vw; top: calc(100 * var(--vh) - 0.8 * 48.5vw * 631 / 1145); width: 48.5vw; }
+  :root[data-big] .title { left: 3.4vw; top: calc(var(--ftop) - 1 * var(--vh) - min(40vw, 700px) * 104 / 1589); width: min(40vw, 700px); }
+  :root[data-big] .frame { left: 4vw; top: var(--ftop); width: 93.8vw; height: calc(var(--fbot) - var(--ftop)); }
+  :root[data-big] .menu {
     left: 5.2vw; top: calc(var(--ftop) + 1.6 * var(--vh)); width: 91.4vw;
     flex-direction: row; gap: calc(30 * var(--u) - var(--slant));
     --btn-h: calc(88 * var(--u)); --slant: calc(37 * var(--u));
   }
-  :root[data-page="faq"] .menu .row { display: contents; }
-  :root[data-page="faq"] .menu a { font-size: calc(38.3 * var(--u)); letter-spacing: 0.02em; padding: 0 calc(var(--slant) + 10 * var(--u)); }
-  :root[data-page="faq"] .menu a:first-child { padding-left: calc(18 * var(--u)); }
-  :root[data-page="faq"] .menu a:last-child  { padding-right: calc(18 * var(--u)); }
+  :root[data-big] .menu .row { display: contents; }
+  :root[data-big] .menu a { font-size: calc(38.3 * var(--u)); letter-spacing: 0.02em; padding: 0 calc(var(--slant) + 10 * var(--u)); }
+  :root[data-big] .menu a:first-child { padding-left: calc(18 * var(--u)); }
+  :root[data-big] .menu a:last-child  { padding-right: calc(18 * var(--u)); }
   /* In one row, "solstice" and "info" are middle buttons (slanted both sides), so they get the
      same padding as the others instead of the row-end padding. */
-  :root[data-page="faq"] .menu .row:first-child a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
-  :root[data-page="faq"] .menu .row:last-child a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
-  :root[data-page="faq"] .content {
+  :root[data-big] .menu .row:first-child a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
+  :root[data-big] .menu .row:last-child a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
+  :root[data-big] .content {
     left: 5.2vw; width: 91.4vw;
     top: calc(var(--ftop) + 1.6 * var(--vh) + 88 * var(--u) + 2.5 * var(--vh));
     height: calc(var(--fbot) - var(--ftop) - 1.6 * var(--vh) - 88 * var(--u) - 4.5 * var(--vh));
@@ -281,6 +296,6 @@ body { overflow: hidden; }
   :root[data-page="faq"] .page-faq { column-count: 1; }
   :root[data-page="faq"] .page-faq h2 { font-size: clamp(17px, 2.5vw, 32px); }
   :root[data-page="faq"] .page-faq p { max-width: none; font-size: clamp(15px, 2vw, 24px); margin-bottom: 1em; }
-  :root[data-page="faq"] .footline { left: 4vw; width: 93.8vw; top: calc(var(--fbot) + 1.2 * var(--vh)); font-size: clamp(11px, 1.5vw, 16px); }
+  :root[data-big] .footline { left: 4vw; width: 93.8vw; top: calc(var(--fbot) + 1.2 * var(--vh)); font-size: clamp(11px, 1.5vw, 16px); }
 }
 .qa { break-inside: avoid; }

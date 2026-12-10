@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital@0;1&family=IM+Fell+English:ital@0;1&family=Marcellus+SC&family=Unica+One&display=swap">
 <!-- ?v=... : bump these numbers whenever retro.css / retro.js change, so browsers fetch the new copy -->
-<link rel="stylesheet" href="retro.css?v=18">
+<link rel="stylesheet" href="retro.css?v=19">
 </head>
 <body>
 
@@ -37,9 +37,9 @@
     <div class="row">
       <a href="#home" data-page="home">home</a>
       <a href="https://www.eventbrite.com/e/bay-area-secular-solstice-2026-tickets-2004527583964" target="_blank" rel="noopener">tickets</a>
-      <!-- "program" is out of the menu until the program is ready; to bring it back, swap this
-           line for: <a href="#program" data-page="program">program</a> (its page is still below) -->
-      <a href="#volunteer" data-page="volunteer">volunteer</a>
+      <!-- "program" took the place of "volunteer"; the volunteer page is still below and #volunteer
+           still opens it. To swap back: <a href="#volunteer" data-page="volunteer">volunteer</a> -->
+      <a href="#program" data-page="program">program</a>
       <a href="https://www.secularsolstice.com/" target="_blank" rel="noopener">solstice</a>
     </div>
     <div class="row">
@@ -62,7 +62,17 @@
 
     <!-- Program -->
     <section class="page page-program">
-      <p class="coming-soon">Coming soon</p>
+      <p class="program-download"><a href="program/secular-solstice-2026-program.pdf" target="_blank" rel="noopener">Download the program (PDF)</a> · or click a page to enlarge it</p>
+      <div class="program-pages">
+        <a href="program/page-1.webp" target="_blank" rel="noopener"><img src="program/page-1-thumb.webp" width="510" height="660" loading="lazy" alt="Page 1: Cover: Secular Solstice, December 12th 2026, the Freight, Berkeley"></a>
+        <a href="program/page-2.webp" target="_blank" rel="noopener"><img src="program/page-2-thumb.webp" width="510" height="660" loading="lazy" alt="Page 2: Summer (continued) and Autumn"></a>
+        <a href="program/page-3.webp" target="_blank" rel="noopener"><img src="program/page-3-thumb.webp" width="510" height="660" loading="lazy" alt="Page 3: Winter"></a>
+        <a href="program/page-4.webp" target="_blank" rel="noopener"><img src="program/page-4-thumb.webp" width="510" height="660" loading="lazy" alt="Page 4: Spring and Summer"></a>
+        <a href="program/page-5.webp" target="_blank" rel="noopener"><img src="program/page-5-thumb.webp" width="510" height="660" loading="lazy" alt="Page 5: Lyrics: Brighter Than Today"></a>
+        <a href="program/page-6.webp" target="_blank" rel="noopener"><img src="program/page-6-thumb.webp" width="510" height="660" loading="lazy" alt="Page 6: Performers"></a>
+        <a href="program/page-7.webp" target="_blank" rel="noopener"><img src="program/page-7-thumb.webp" width="510" height="660" loading="lazy" alt="Page 7: Staff and volunteers"></a>
+        <a href="program/page-8.webp" target="_blank" rel="noopener"><img src="program/page-8-thumb.webp" width="510" height="660" loading="lazy" alt="Page 8: Scan for playlist, afterparty, stream links and info; graphic design credits"></a>
+      </div>
     </section>
 
     <!-- Volunteer: sign-ups are closed; the form stays reachable for people changing their answers -->
@@ -110,6 +120,6 @@
   </footer>
 </div>
 
-<script src="retro.js?v=4"></script>
+<script src="retro.js?v=5"></script>
 </body>
 </html>

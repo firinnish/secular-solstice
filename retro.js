@@ -1,5 +1,6 @@
 // Secular Solstice 2026, light design: page script.
-// - Home / Program / Info / Volunteer (address ends in #program, #info or #volunteer)
+// - Home / Program / Info / Volunteer (address ends in #program, #info or #volunteer;
+//   #volunteer is no longer in the menu but still works as a link)
 // - Accessibility mode on/off, remembered on this device
 // - Draws each menu button's slanted outline
 // - Enlarges the diagrams on narrower windows
@@ -12,6 +13,8 @@
     // #info is the info page (#faq still works for old links)
     const page = { '#program': 'program', '#faq': 'faq', '#info': 'faq', '#volunteer': 'volunteer' }[location.hash] || 'home';
     root.dataset.page = page;
+    // Info and program use the big-box layout (see retro.css: data-big)
+    if (page === 'faq' || page === 'program') root.dataset.big = ''; else delete root.dataset.big;
     for (const a of document.querySelectorAll('.menu a[data-page]')) {
       if (a.dataset.page === page) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
