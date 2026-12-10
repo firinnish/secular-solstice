@@ -105,20 +105,6 @@ body { overflow: hidden; }
   margin: 0; padding-top: calc(90 * var(--u)); text-align: center;
   font: normal calc(80 * var(--u)) / 1 "Unica One", "Arial Narrow", sans-serif;
 }
-/* Program page: download link, then the eight pages as thumbnails (click to enlarge) */
-.program-download {
-  margin: 0 0 calc(20 * var(--u)); text-align: center;
-  font: max(15px, calc(30 * var(--u))) / 1.3 Cardo, Georgia, serif;
-}
-.program-download a { color: inherit; }
-.program-pages { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(30 * var(--u)); }
-.program-pages a { display: block; }
-.program-pages img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px #bbb; }
-.program-pages a:hover img, .program-pages a:focus-visible img { box-shadow: 0 0 0 max(2px, 4 * var(--u)) var(--ink); }
-.program-pages a:focus-visible { outline: none; }
-@media (max-aspect-ratio: 3/4) and (max-width: 480px) { .program-pages { grid-template-columns: repeat(2, 1fr); } }
-:root[data-a11y] .program-download { font-family: Verdana, Geneva, sans-serif; }
-
 /* Volunteer page: one short message, centred in the box */
 .page-volunteer { height: 100%; }
 .page-volunteer p {
@@ -173,8 +159,8 @@ body { overflow: hidden; }
 }
 :root[data-a11y] .a11y-toggle { font-weight: bold; color: var(--ink); }
 
-/* ---- Info (FAQ) and program pages (marked data-big by retro.js): a bigger box, all buttons
-   in one row, their own diagrams.
+/* ---- Info (FAQ) page (marked data-big by retro.js): a bigger box, all buttons in one row,
+   its own diagrams.
    Laid out from the FAQ sketch (also 2000 x 1055). Not on phones (see further down). ---- */
 @media not all and (max-aspect-ratio: 3/4) {
   :root[data-big] .stage { --x0: calc(50vw - 1000 * var(--u)); }

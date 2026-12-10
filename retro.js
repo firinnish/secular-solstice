@@ -13,8 +13,8 @@
     // #info is the info page (#faq still works for old links)
     const page = { '#program': 'program', '#faq': 'faq', '#info': 'faq', '#volunteer': 'volunteer' }[location.hash] || 'home';
     root.dataset.page = page;
-    // Info and program use the big-box layout (see retro.css: data-big)
-    if (page === 'faq' || page === 'program') root.dataset.big = ''; else delete root.dataset.big;
+    // The info page uses the big-box layout (see retro.css: data-big)
+    if (page === 'faq') root.dataset.big = ''; else delete root.dataset.big;
     for (const a of document.querySelectorAll('.menu a[data-page]')) {
       if (a.dataset.page === page) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
