@@ -95,7 +95,8 @@ body { overflow: hidden; }
 :root:not([data-page]) .page-home,
 :root[data-page="home"] .page-home,
 :root[data-page="program"] .page-program,
-:root[data-page="faq"] .page-faq { display: block; }
+:root[data-page="faq"] .page-faq,
+:root[data-page="volunteer"] .page-volunteer { display: block; }
 
 .body-img { display: block; width: 100%; height: auto; }
 .body-text, .phone-text { display: none; }
@@ -104,6 +105,15 @@ body { overflow: hidden; }
   margin: 0; padding-top: calc(90 * var(--u)); text-align: center;
   font: normal calc(80 * var(--u)) / 1 "Unica One", "Arial Narrow", sans-serif;
 }
+/* Volunteer page: one short message, centred in the box */
+.page-volunteer { height: 100%; }
+.page-volunteer p {
+  box-sizing: border-box; height: 100%; margin: 0; padding: 0 calc(40 * var(--u));
+  align-content: center; text-align: center;   /* vertical centring of the paragraph */
+  font: max(16px, calc(38 * var(--u))) / 1.45 Cardo, Georgia, serif;
+}
+.page-volunteer a { color: inherit; }
+:root[data-a11y] .page-volunteer p { font-family: Verdana, Geneva, sans-serif; font-size: max(16px, calc(32 * var(--u))); }
 .page-faq h2 {
   margin: 0 0 calc(8 * var(--u));
   font: normal max(17px, calc(36 * var(--u))) / 1.15 "Unica One", "Arial Narrow", sans-serif;
@@ -163,15 +173,15 @@ body { overflow: hidden; }
   :root[data-page="faq"] .colosseum { left: calc(var(--x0) + 978 * var(--u)); top: max(var(--y0) + 836 * var(--u), 100 * var(--vh) - 0.85 * 405.6 * var(--u)); width: calc(736 * var(--u)); }
   :root[data-page="faq"] .title { left: calc(var(--x0) + 118 * var(--u)); top: calc(var(--y0) + 69 * var(--u)); width: calc(698 * var(--u)); }
   :root[data-page="faq"] .frame { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 147 * var(--u)); width: calc(1848 * var(--u)); height: calc(853 * var(--u)); }
-  /* One row: the two rows become one bar, so "solstice" and "FAQ" meet at a slant */
+  /* One row: the two rows become one bar, so "solstice" and "info" meet at a slant */
   :root[data-page="faq"] .menu {
     left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 172 * var(--u)); width: calc(1736 * var(--u));
     flex-direction: row; gap: calc(30 * var(--u) - var(--slant));
     --btn-h: calc(88 * var(--u));
   }
   :root[data-page="faq"] .menu .row { display: contents; }
-  :root[data-page="faq"] .menu a { font-size: calc(39 * var(--u));   /* largest size at which all eight fit in one row */ }
-  /* In one row, "solstice" and "FAQ" are middle buttons (slanted both sides), so they get the
+  :root[data-page="faq"] .menu a { font-size: calc(38.3 * var(--u));   /* largest size at which all eight fit in one row (38.3 since "FAQ" became "info") */ }
+  /* In one row, "solstice" and "info" are middle buttons (slanted both sides), so they get the
      same padding as the others instead of the row-end padding. */
   :root[data-page="faq"] .menu .row:first-child a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
   :root[data-page="faq"] .menu .row:last-child a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
@@ -256,10 +266,10 @@ body { overflow: hidden; }
     --btn-h: calc(88 * var(--u)); --slant: calc(37 * var(--u));
   }
   :root[data-page="faq"] .menu .row { display: contents; }
-  :root[data-page="faq"] .menu a { font-size: calc(39 * var(--u)); letter-spacing: 0.02em; padding: 0 calc(var(--slant) + 10 * var(--u)); }
+  :root[data-page="faq"] .menu a { font-size: calc(38.3 * var(--u)); letter-spacing: 0.02em; padding: 0 calc(var(--slant) + 10 * var(--u)); }
   :root[data-page="faq"] .menu a:first-child { padding-left: calc(18 * var(--u)); }
   :root[data-page="faq"] .menu a:last-child  { padding-right: calc(18 * var(--u)); }
-  /* In one row, "solstice" and "FAQ" are middle buttons (slanted both sides), so they get the
+  /* In one row, "solstice" and "info" are middle buttons (slanted both sides), so they get the
      same padding as the others instead of the row-end padding. */
   :root[data-page="faq"] .menu .row:first-child a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
   :root[data-page="faq"] .menu .row:last-child a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }

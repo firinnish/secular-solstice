@@ -1,5 +1,5 @@
 // Secular Solstice 2026, light design: page script.
-// - Home / Program / FAQ (address ends in #program or #faq)
+// - Home / Program / Info / Volunteer (address ends in #program, #info or #volunteer)
 // - Accessibility mode on/off, remembered on this device
 // - Draws each menu button's slanted outline
 // - Enlarges the diagrams on narrower windows
@@ -9,7 +9,8 @@
 
   // ---------- Home / Program / FAQ ----------
   function setPage() {
-    const page = { '#program': 'program', '#faq': 'faq' }[location.hash] || 'home';
+    // #info is the info page (#faq still works for old links)
+    const page = { '#program': 'program', '#faq': 'faq', '#info': 'faq', '#volunteer': 'volunteer' }[location.hash] || 'home';
     root.dataset.page = page;
     for (const a of document.querySelectorAll('.menu a[data-page]')) {
       if (a.dataset.page === page) a.setAttribute('aria-current', 'page');
