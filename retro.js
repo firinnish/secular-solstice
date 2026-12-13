@@ -36,43 +36,94 @@
   toggle.addEventListener('click', () => setA11y(!root.hasAttribute('data-a11y')));
 
   // ---------- Menu button outlines ----------
-  // Each row is one bar cut by "/" slants: the first button has a straight left side,
-  // the last a straight right side, and the ones in between are slanted both sides.
+  // The rows are cut by "/" slants that run on in straight lines from row to row. So the left-hand
+  // buttons get narrower going down and the right-hand ones wider, and the words are ordered to
+  // suit. The lettering is made as big as fits, up to --max-font (sizes are set in retro.css).
+  const ORDER = {
+    three: [['home', 'tickets', 'solstice', 'location'],
+            ['donate', 'program', 'playlist', 'livestream'],
+            ['info', 'partiful', 'lesswrong', 'afterparty']],
+    two: [['home', 'tickets', 'program', 'solstice', 'location', 'livestream'],      // info page, not phones
+          ['info', 'donate', 'partiful', 'playlist', 'lesswrong', 'afterparty']],
+  };
+  const menu = document.querySelector('.menu');
+  const buttons = {};
   const NS = 'http://www.w3.org/2000/svg';
   for (const a of document.querySelectorAll('.menu a')) {
     const label = document.createElement('span');
-    label.textContent = a.textContent; a.textContent = '';
+    label.textContent = a.textContent.trim(); a.textContent = '';
+    buttons[label.textContent] = a;
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.appendChild(document.createElementNS(NS, 'polygon'));
     a.append(svg, label);
   }
+  // One of the menu's CSS lengths, in pixels
+  const probe = document.createElement('i');
+  probe.style.cssText = 'position:absolute;visibility:hidden';
+  function length(name) {
+    probe.style.width = `var(${name})`;
+    return probe.getBoundingClientRect().width;
+  }
+  let shown = null;
   function drawButtons() {
-    // Group the buttons by the line they're actually on (the FAQ page puts all of them on one).
-    const lines = new Map();
-    for (const a of document.querySelectorAll('.menu a')) {
-      const top = Math.round(a.getBoundingClientRect().top);
-      if (!lines.has(top)) lines.set(top, []);
-      lines.get(top).push(a);
+    const rows = ORDER[getComputedStyle(menu).getPropertyValue('--rows').trim() === '2' ? 'two' : 'three'];
+    // Keep the page's own order the same as what's seen, for the Tab key and screen readers
+    if (rows !== shown) {
+      const focused = document.activeElement;
+      for (const a of rows.flat()) menu.append(buttons[a]);
+      for (const r of menu.querySelectorAll('.row')) r.remove();
+      if (menu.contains(focused)) focused.focus({ preventScroll: true });
+      shown = rows;
     }
-    for (const items of lines.values()) {
-      items.forEach((a, i) => {
-        const w = a.offsetWidth, h = a.offsetHeight;
-        if (!w || !h) return;
-        const cs = getComputedStyle(a.closest('.menu'));
-        const k = parseFloat(cs.getPropertyValue('--slant')) || h * 0.39;
-        const first = i === 0, last = i === items.length - 1;
-        const pts = [
-          [first ? 0 : k, 0],          // top left
-          [w, 0],                      // top right
-          [last ? w : w - k, h],       // bottom right
-          [0, h],                      // bottom left
-        ];
-        const svg = a.querySelector('svg');
-        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-        svg.querySelector('polygon').setAttribute('points', pts.map(p => p.join(',')).join(' '));
+    menu.style.display = 'block';
+    menu.append(probe);
+    const W = menu.getBoundingClientRect().width, H = length('--btn-h'), S = length('--slant');
+    const gap = length('--gap'), rowGap = length('--row-gap'), pad = length('--pad'), maxFont = length('--max-font');
+    probe.remove();
+    if (!W || !H) return;
+    const shift = S * (H + rowGap) / H;          // how far left the lines move with each row down
+    const n = rows[0].length, last = n - 1;
+
+    // Word widths, per pixel of font size
+    const all = rows.flat().map(w => buttons[w]);
+    for (const a of all) a.style.cssText = 'position:absolute;padding:0;font-size:100px';
+    const wide = rows.map(r => r.map(w => buttons[w].querySelector('span').getBoundingClientRect().width / 100));
+
+    // Column widths (at mid-height of the top row) needed for a font size
+    const columns = f => {
+      const side = pad + S / 2 * Math.min(1, 0.75 * f / H);      // room beside a slanted edge
+      return rows[0].map((_, i) => Math.max(...wide.map((r, k) =>
+        r[i] * f + side + (i === 0 || i === last ? pad : side)
+        + (i === 0 ? k * shift : i === last ? -k * shift : 0))));
+    };
+    const spare = f => W - last * gap - columns(f).reduce((a, b) => a + b);
+    let font = maxFont;
+    if (spare(font) < 0) {
+      let lo = 0;
+      for (let i = 0; i < 30; i++) { const mid = (lo + font) / 2; if (spare(mid) >= 0) lo = mid; else font = mid; }
+      font = lo;
+    }
+    const cols = columns(font), extra = spare(font) / n;
+
+    rows.forEach((r, k) => {
+      let x = 0;                                 // left edge of the column, at mid-height of the top row
+      r.forEach((w, i) => {
+        const L = i ? x - k * shift : 0;
+        x += cols[i] + extra;
+        const R = i < last ? x - k * shift : W;
+        x += gap;
+        const sl = i ? S / 2 : 0, sr = i < last ? S / 2 : 0;
+        const x0 = L - sl, w0 = R + sr - x0;
+        const a = buttons[w], label = a.querySelector('span'), svg = a.querySelector('svg');
+        a.style.cssText = `position:absolute;display:block;padding:0;left:${x0}px;top:${k * (H + rowGap)}px;`
+          + `width:${w0}px;height:${H}px;font-size:${font}px;line-height:${H}px`;
+        label.style.cssText = `position:absolute;left:${(L + R) / 2 - x0}px;transform:translateX(-50%)`;
+        svg.setAttribute('viewBox', `0 0 ${w0} ${H}`);
+        svg.querySelector('polygon').setAttribute('points',
+          [[2 * sl, 0], [w0, 0], [w0 - 2 * sr, H], [0, H]].map(p => p.join(',')).join(' '));
       });
-    }
+    });
   }
   // ---------- Bigger diagrams on narrower windows ----------
   // When the window is taller than the design needs, enlarge the telescope until it reaches

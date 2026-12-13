@@ -53,30 +53,27 @@ body { overflow: hidden; }
   pointer-events: none;
 }
 
-/* ---- Menu: each row is one bar, cut into buttons by slanted lines. The outlines are drawn
-   by retro.js (an SVG in each button) so the slants stay the same at every size. ---- */
+/* ---- Menu: rows of buttons cut by slanted gaps that line up from row to row. retro.js works out
+   each button's position and outline, and the lettering size, from the lengths set here. ---- */
 .menu {
   left: calc(var(--x0) + 567 * var(--u)); top: calc(var(--y0) + 302 * var(--u));
-  /* All three rows are this long, so they end at the same point; the lettering is sized so the
-     longest row (the third) fits */
   width: calc(976 * var(--u));
-  display: flex; flex-direction: column; gap: calc(18 * var(--u));
+  --rows: 3;
   --btn-h: calc(80 * var(--u));
+  --row-gap: calc(18 * var(--u));
+  --gap: calc(30 * var(--u));         /* between buttons in a row */
   --slant: calc(37 * var(--u));
+  --pad: calc(14 * var(--u));         /* least space beside a word */
+  --max-font: calc(44 * var(--u));
 }
-.menu .row { display: flex; gap: calc(30 * var(--u) - var(--slant)); }
+/* (If retro.js can't run: plain rows of links) */
+.menu .row { display: flex; justify-content: space-between; height: calc(var(--btn-h) + var(--row-gap)); }
 .menu a {
-  position: relative; flex: 1 1 auto;
-  height: var(--btn-h);
-  display: flex; align-items: center; justify-content: center;
-  padding: 0 calc(var(--slant) + 10 * var(--u));
   font: normal calc(40 * var(--u)) / 1 "Unica One", "Arial Narrow", sans-serif;
   letter-spacing: 0.02em;
   color: var(--ink); text-decoration: none;
   white-space: nowrap;
 }
-.menu a:first-child { padding-left: calc(18 * var(--u)); }
-.menu a:last-child  { padding-right: calc(18 * var(--u)); }
 .menu a > span { position: relative; }          /* text above the outline */
 .menu svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .menu polygon { fill: rgba(255,255,255,.55); stroke: var(--ink); stroke-width: var(--line); stroke-linejoin: miter; }
@@ -98,8 +95,15 @@ body { overflow: hidden; }
 :root[data-page="faq"] .page-faq,
 :root[data-page="volunteer"] .page-volunteer { display: block; }
 
-.body-img { display: block; width: 100%; height: auto; }
-.body-text, .phone-text { display: none; }
+/* Home page: one short message, centred in the box */
+.page-home { height: 100%; }
+.thanks {
+  box-sizing: border-box; height: 100%; margin: 0; padding: 0 calc(60 * var(--u));
+  align-content: center; text-align: center;   /* vertical centring of the paragraph */
+  font: max(17px, calc(58 * var(--u))) / 1.4 "IM Fell English", Georgia, serif;
+}
+.thanks a { color: inherit; }
+:root[data-a11y] .thanks { font-family: Verdana, Geneva, sans-serif; font-size: max(16px, calc(42 * var(--u))); }
 
 .coming-soon {
   margin: 0; padding-top: calc(90 * var(--u)); text-align: center;
@@ -145,18 +149,13 @@ body { overflow: hidden; }
 
 /* ---- Accessibility mode: no diagrams; plain, readable text ---- */
 :root[data-a11y] .drawing { display: none; }
-:root[data-a11y] .title-img,
-:root[data-a11y] .body-img { display: none; }
+:root[data-a11y] .title-img { display: none; }
 :root[data-a11y] .title-text {
   display: block;
   font: 300 calc(64 * var(--u)) / 1 "Copperplate", "Copperplate Gothic Light", "Copperplate Gothic", "Marcellus SC", serif;
   letter-spacing: 0.04em; white-space: nowrap;
 }
 :root[data-a11y] .page-faq p { font-family: Verdana, Geneva, sans-serif; font-size: max(14px, calc(22 * var(--u))); }
-:root[data-a11y] .body-text {
-  display: block; margin: 0;
-  font: max(16px, calc(34 * var(--u))) / 1.5 Verdana, Geneva, sans-serif;
-}
 :root[data-a11y] .a11y-toggle { font-weight: bold; color: var(--ink); }
 
 /* ---- Info (FAQ) page (marked data-big by retro.js): a bigger box, all buttons in one row,
@@ -173,18 +172,11 @@ body { overflow: hidden; }
   :root[data-big] .colosseum { left: calc(var(--x0) + 978 * var(--u)); width: calc(736 * var(--u)); --h: calc(405.6 * var(--u)); --text-end: calc(var(--y0) + 922 * var(--u)); }
   :root[data-big] .title { left: calc(var(--x0) + 118 * var(--u)); top: calc(var(--y0) + 69 * var(--u)); width: calc(698 * var(--u)); }
   :root[data-big] .frame { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 147 * var(--u)); width: calc(1848 * var(--u)); height: calc(853 * var(--u)); }
-  /* The twelve buttons run on into two wide rows; the lettering size decides where the break falls */
+  /* Two wide rows of six */
   :root[data-big] .menu {
     left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 172 * var(--u)); width: calc(1736 * var(--u));
-    flex-flow: row wrap; gap: calc(16 * var(--u)) calc(30 * var(--u) - var(--slant));
-    --btn-h: calc(80 * var(--u));
+    --rows: 2; --row-gap: calc(16 * var(--u)); --max-font: calc(49.5 * var(--u));
   }
-  :root[data-big] .menu .row { display: contents; }
-  :root[data-big] .menu a { font-size: calc(45 * var(--u)); }
-  /* Buttons here run on from row to row, so the .row ends get the same padding as the others
-     (the first and last buttons of all keep their row-end padding). */
-  :root[data-big] .menu .row:not(:last-child) a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
-  :root[data-big] .menu .row:not(:first-child) a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
   :root[data-big] .footline { left: calc(var(--x0) + 93 * var(--u)); top: calc(var(--y0) + 1010 * var(--u)); width: calc(1848 * var(--u)); }
   :root[data-big] .content { left: calc(var(--x0) + 149 * var(--u)); top: calc(var(--y0) + 362 * var(--u)); width: calc(1736 * var(--u)); height: calc(560 * var(--u)); }
   :root[data-page="faq"] .page-faq { column-count: 2; column-gap: calc(90 * var(--u)); }
@@ -219,18 +211,16 @@ body { overflow: hidden; }
   .shuttle   { left: calc(430 * var(--u)); top: calc(var(--y0) - 40 * var(--u)); width: calc(600 * var(--u)); }
   .title     { left: calc(40 * var(--u)); top: calc(var(--y0) + 330 * var(--u)); width: calc(920 * var(--u)); }
   .frame     { left: calc(30 * var(--u)); top: calc(var(--y0) + 440 * var(--u)); width: calc(940 * var(--u)); height: calc(1187 * var(--u)); }
-  .menu      { left: calc(60 * var(--u)); top: calc(var(--y0) + 480 * var(--u)); width: calc(880 * var(--u)); gap: calc(20 * var(--u)); --btn-h: calc(88 * var(--u)); --slant: calc(28 * var(--u)); }
-  .menu a    { font-size: calc(37 * var(--u)); padding: 0 calc(var(--slant) + 4 * var(--u)); letter-spacing: 0; }
-  .menu a:first-child { padding-left: calc(12 * var(--u)); }
-  .menu a:last-child  { padding-right: calc(12 * var(--u)); }
+  .menu      {
+    left: calc(60 * var(--u)); top: calc(var(--y0) + 480 * var(--u)); width: calc(880 * var(--u));
+    --btn-h: calc(88 * var(--u)); --row-gap: calc(20 * var(--u)); --gap: calc(26 * var(--u));
+    --slant: calc(28 * var(--u)); --pad: calc(8 * var(--u)); --max-font: calc(40.7 * var(--u));
+  }
+  .menu a    { font-size: calc(34 * var(--u)); letter-spacing: 0; }
   .content   { left: calc(60 * var(--u)); top: calc(var(--y0) + 807 * var(--u)); width: calc(880 * var(--u)); height: calc(790 * var(--u)); }
   .footline  { left: calc(30 * var(--u)); top: calc(var(--y0) + 1652 * var(--u)); width: calc(940 * var(--u)); flex-wrap: wrap; }
   /* Telescope tucked under the lower-left of the box, overlapping it */
   .telescope { left: calc(-230 * var(--u)); top: calc(var(--y0) + 1277 * var(--u)); width: calc(745 * var(--u)); }
-  /* The invitation as text instead of the calligraphy image */
-  .body-img { display: none; }
-  .phone-text { display: block; margin: 0; font: max(15px, calc(41 * var(--u))) / 1.45 "IM Fell English", Georgia, serif; }
-  :root[data-a11y] .phone-text { display: none; }
   .shuttle   { top: calc(var(--y0) - 40 * var(--u)); }
   :root[data-a11y] .title-text { font-size: calc(70 * var(--u)); }
   /* FAQ on phones: same stacked layout, with the FAQ diagrams instead */
@@ -269,17 +259,9 @@ body { overflow: hidden; }
   :root[data-big] .frame { left: 4vw; top: var(--ftop); width: 93.8vw; height: calc(var(--fbot) - var(--ftop)); }
   :root[data-big] .menu {
     left: 5.2vw; top: calc(var(--ftop) + 1.6 * var(--vh)); width: 91.4vw;
-    flex-flow: row wrap; gap: calc(16 * var(--u)) calc(30 * var(--u) - var(--slant));
-    --btn-h: calc(80 * var(--u)); --slant: calc(37 * var(--u));
+    --rows: 2; --btn-h: calc(80 * var(--u)); --row-gap: calc(16 * var(--u)); --gap: calc(30 * var(--u));
+    --slant: calc(37 * var(--u)); --pad: calc(14 * var(--u)); --max-font: calc(49.5 * var(--u));
   }
-  :root[data-big] .menu .row { display: contents; }
-  :root[data-big] .menu a { font-size: calc(45 * var(--u)); letter-spacing: 0.02em; padding: 0 calc(var(--slant) + 10 * var(--u)); }
-  :root[data-big] .menu a:first-child { padding-left: calc(18 * var(--u)); }
-  :root[data-big] .menu a:last-child  { padding-right: calc(18 * var(--u)); }
-  /* Buttons here run on from row to row, so the .row ends get the same padding as the others
-     (the first and last buttons of all keep their row-end padding). */
-  :root[data-big] .menu .row:not(:last-child) a:last-child { padding-right: calc(var(--slant) + 10 * var(--u)); }
-  :root[data-big] .menu .row:not(:first-child) a:first-child { padding-left: calc(var(--slant) + 10 * var(--u)); }
   :root[data-big] .content {
     left: 5.2vw; width: 91.4vw;
     top: calc(var(--ftop) + 4.1 * var(--vh) + 176 * var(--u));
